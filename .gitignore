@@ -5,13 +5,7 @@ build/
 **/.gradle/
 **/build/
 
-# Gradle wrapper
-gradle/
-gradlew
-gradlew.bat
-App-movil/gradle/
-App-movil/gradlew
-App-movil/gradlew.bat
+# Gradle wrapper: SÍ se versiona (gradlew, gradlew.bat, gradle/wrapper/*, gradle/libs.versions.toml)
 
 # IDEs
 .idea/
@@ -52,6 +46,7 @@ Thumbs.db
 # Java artifacts
 *.class
 *.jar
+!**/gradle/wrapper/gradle-wrapper.jar
 
 # Ignore IntelliJ project files
 *.iws
