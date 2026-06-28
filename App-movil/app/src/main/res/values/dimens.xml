@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="radius_sm">6dp</dimen>
+    <dimen name="radius_md">14dp</dimen>
+    <dimen name="radius_lg">18dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_sheet">24dp</dimen>
+    <dimen name="radius_pill">50dp</dimen>
+    <dimen name="badge_size">28dp</dimen>
+    <dimen name="sheet_expanded_offset">100dp</dimen>
+    <!-- Panel recogido: solo el asa, para ver el mapa entero -->
+</resources>

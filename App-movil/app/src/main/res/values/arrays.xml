@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- STOP_COLORS / COLOR_NAMES del prototipo: el color de cada parada = índice % 8 -->
+    <integer-array name="stop_colors">
+        <item>@color/stop_blue</item>
+        <item>@color/stop_green</item>
+        <item>@color/stop_red</item>
+        <item>@color/stop_orange</item>
+        <item>@color/stop_purple</item>
+        <item>@color/stop_cyan</item>
+        <item>@color/stop_deep_orange</item>
+        <item>@color/stop_lime</item>
+    </integer-array>
+    <string-array name="stop_color_names">
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Rojo</item>
+        <item>Naranja</item>
+        <item>Morado</item>
+        <item>Cian</item>
+        <item>Naranja osc.</item>
+        <item>Lima</item>
+    </string-array>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens del tema DARK del prototipo (DeliveryApp.tsx → const DARK) -->
+<resources>
+    <color name="bg">#FF0F1117</color>
+    <color name="bg_map">#FF1A1D26</color>
+    <color name="card">#FF1C1C2A</color>
+    <color name="card_alt">#FF222232</color>
+    <color name="text">#FFE8EAED</color>
+    <color name="muted">#FF9AA0A6</color>
+    <color name="subtle">#FF5F6368</color>
+    <color name="border">#FF2E2E3E</color>
+    <color name="input_bg">#FF252535</color>
+    <color name="primary">#FF4A8FE8</color>
+    <color name="on_primary">#FF0F1117</color>
+    <color name="nav_bg">#FF1C1C2A</color>
+    <color name="divider">#FF2A2A3A</color>
+
+    <color name="primary_tint">#184A8FE8</color>
+    <color name="primary_tint_border">#304A8FE8</color>
+
+    <!-- Los *_dark son texto sobre su *_bg: aquí van claros para llegar a 4,5:1 -->
+    <color name="success_dark">#FF81C784</color>
+    <color name="error_dark">#FFEF9A9A</color>
+    <color name="warning_dark">#FFFFB74D</color>
+    <color name="success_bg">#FF1A2A1A</color>
+    <color name="error_bg">#FF2A1A1A</color>
+    <color name="warning_bg">#FF2A2218</color>
+    <!-- Tarjeta de navegación (oscura en ambos temas, como la del prototipo) -->
+    <color name="nav_card">#FF141B2D</color>
+    <color name="nav_card_text">#FFFFFFFF</color>
+    <color name="nav_card_muted">#B3FFFFFF</color>
+</resources>

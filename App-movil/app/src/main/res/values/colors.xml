@@ -1,5 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens del tema LIGHT del prototipo (DeliveryApp.tsx → const LIGHT) -->
 <resources>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Tema -->
+    <color name="bg">#FFE8EEF9</color>
+    <color name="bg_map">#FFD4DFEF</color>
+    <color name="card">#FFFFFFFF</color>
+    <color name="card_alt">#FFF8F9FA</color>
+    <color name="text">#FF1C1B1F</color>
+    <color name="muted">#FF5F6368</color>
+    <color name="subtle">#FF9AA0A6</color>
+    <color name="border">#FFE8EAED</color>
+    <color name="input_bg">#FFF1F3F4</color>
+    <color name="primary">#FF1967D2</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="nav_bg">#FFFFFFFF</color>
+    <color name="divider">#FFEEEEEE</color>
+
+    <!-- Tintes del primario (primary + alpha 18 / 30 hex del prototipo) -->
+    <color name="primary_tint">#181967D2</color>
+    <color name="primary_tint_border">#301967D2</color>
+
+    <!-- Estados -->
+    <color name="success">#FF43A047</color>
+    <color name="success_dark">#FF2E7D32</color>
+    <color name="success_bg">#FFE8F5E9</color>
+    <color name="success_border">#4043A047</color>
+    <color name="error">#FFE53935</color>
+    <color name="error_dark">#FFC62828</color>
+    <color name="error_bg">#FFFFEBEE</color>
+    <color name="error_border">#40E53935</color>
+    <color name="warning_bg">#FFFFF3E0</color>
+    <color name="warning_dark">#FF8A4B00</color>
+
+    <!-- Paleta de paradas (STOP_COLORS), igual en claro y oscuro -->
+    <color name="stop_blue">#FF1967D2</color>
+    <color name="stop_green">#FF43A047</color>
+    <color name="stop_red">#FFE53935</color>
+    <color name="stop_orange">#FFFB8C00</color>
+    <color name="stop_purple">#FF8E24AA</color>
+    <color name="stop_cyan">#FF00ACC1</color>
+    <color name="stop_deep_orange">#FFF4511E</color>
+    <color name="stop_lime">#FF7CB342</color>
+
+    <!-- Avatar (gradiente primary → verde Google) -->
+    <color name="avatar_end">#FF34A853</color>
+    <!-- Tarjeta de navegación (oscura en ambos temas, como la del prototipo) -->
+    <color name="nav_card">#FF141B2D</color>
+    <color name="nav_card_text">#FFFFFFFF</color>
+    <color name="nav_card_muted">#B3FFFFFF</color>
 </resources>

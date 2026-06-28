@@ -1,0 +1,176 @@
+<resources>
+    <!-- ===== Tipografía (Inter, pesos del prototipo) ===== -->
+    <style name="Text.SmartRoute" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Text.SmartRoute.Medium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Text.SmartRoute.SemiBold">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="Text.SmartRoute.Bold">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+    </style>
+    <style name="Text.SmartRoute.ExtraBold">
+        <item name="android:fontFamily">@font/inter_extrabold</item>
+        <item name="fontFamily">@font/inter_extrabold</item>
+    </style>
+
+    <style name="Text.SmartRoute.Title" parent="Text.SmartRoute.Bold">
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="Text.SmartRoute.City" parent="Text.SmartRoute.Bold">
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="Text.SmartRoute.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+    <style name="Text.SmartRoute.Overline" parent="Text.SmartRoute.Bold">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:letterSpacing">0.07</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- ===== Botones ===== -->
+    <style name="Widget.SmartRoute.Button" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="iconTint">@color/on_primary</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.SmartRoute.Button.Large">
+        <item name="cornerRadius">@dimen/radius_lg</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:minHeight">50dp</item>
+    </style>
+    <style name="Widget.SmartRoute.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="backgroundTint">@color/input_bg</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="iconTint">@color/text</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.SmartRoute.Button.Secondary.Large">
+        <item name="cornerRadius">@dimen/radius_lg</item>
+        <item name="android:textSize">15sp</item>
+        <item name="backgroundTint">@color/card</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:minHeight">50dp</item>
+    </style>
+    <style name="Widget.SmartRoute.Button.Danger" parent="Widget.SmartRoute.Button.Secondary">
+        <item name="backgroundTint">@color/error_bg</item>
+        <item name="strokeColor">@color/error_border</item>
+        <item name="android:textColor">@color/error_dark</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <!-- Botón circular de icono (cerrar, volver, stepper) -->
+    <style name="Widget.SmartRoute.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="backgroundTint">@color/input_bg</item>
+        <item name="iconTint">@color/muted</item>
+        <item name="iconSize">15dp</item>
+        <!-- Con la gravedad por defecto ("start") el icono se pega al borde al no haber padding -->
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <!-- Se toca en 48dp aunque el círculo visible sea de 36dp -->
+        <item name="android:insetTop">6dp</item>
+        <item name="android:insetBottom">6dp</item>
+        <item name="android:insetLeft">6dp</item>
+        <item name="android:insetRight">6dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!-- ===== Chips seleccionables (Orden / Tipo en Editar parada) ===== -->
+    <style name="Widget.SmartRoute.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">28dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="rippleColor">@color/primary_tint</item>
+    </style>
+
+    <!-- Chip de acceso rápido a un tipo de incidencia (no seleccionable: actúa como botón) -->
+    <style name="Widget.SmartRoute.Chip.Incidencia" parent="Widget.Material3.Chip.Assist">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/error_dark</item>
+        <item name="chipBackgroundColor">@color/error_bg</item>
+        <item name="chipStrokeColor">@color/error_border</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">34dp</item>
+        <item name="chipStartPadding">12dp</item>
+        <item name="chipEndPadding">12dp</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+        <item name="rippleColor">@color/error_border</item>
+    </style>
+
+    <!-- ===== Tarjetas ===== -->
+    <style name="Widget.SmartRoute.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/card</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="Widget.SmartRoute.Card.Row">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+    </style>
+    <!-- ===== Barra de navegación inferior ===== -->
+    <style name="Widget.SmartRoute.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primary_tint</item>
+        <item name="android:width">72dp</item>
+        <item name="android:height">40dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SmartRoute.NavIndicator</item>
+    </style>
+    <style name="ShapeAppearance.SmartRoute.NavIndicator" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="Text.SmartRoute.NavActive" parent="Text.SmartRoute.Bold">
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="Text.SmartRoute.NavInactive" parent="Text.SmartRoute">
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

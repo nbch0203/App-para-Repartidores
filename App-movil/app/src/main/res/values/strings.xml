@@ -1,3 +1,328 @@
 <resources>
     <string name="app_name">SmartRoute</string>
+
+    <!-- Navegación inferior -->
+    <string name="nav_ruta">Ruta</string>
+    <string name="nav_perfil">Perfil</string>
+
+    <!-- Pantalla Ruta -->
+    <string name="search_hint">Buscar o añadir</string>
+    <string name="route_meta">Finaliza a las %1$s · %2$s · %3$s</string>
+    <string name="route_meta_done">Ruta terminada · %1$s · %2$s</string>
+    <plurals name="stops_count">
+        <item quantity="one">%1$d parada</item>
+        <item quantity="other">%1$d paradas</item>
+    </plurals>
+    <string name="finish_route">Terminar ruta</string>
+    <string name="share_route">Compartir ruta</string>
+    <string name="route_active_banner">Ruta en curso · toca una parada</string>
+    <string name="start_route">Iniciar ruta</string>
+    <string name="stop_route">Parar ruta</string>
+    <string name="next_stop">Siguiente parada</string>
+    <string name="delivered_check">Entregado ✓</string>
+    <string name="duration_format">%1$dh %2$02dm</string>
+    <string name="cd_reset_stop">Volver a pendiente</string>
+    <string name="cd_toggle_sheet">Expandir o contraer la lista</string>
+    <string name="cd_scan">Escanear paquete</string>
+    <string name="cd_mic">Buscar por voz</string>
+    <string name="cd_more">Más opciones</string>
+    <string name="cd_map">Mapa de la ruta</string>
+    <string name="no_stops_pending">No quedan paradas pendientes</string>
+    <string name="no_results">Ninguna parada coincide con la búsqueda</string>
+    <string name="no_results_add">No hay ninguna parada con «%1$s».\nToca aquí para añadirla como nueva parada.</string>
+    <string name="empty_route_title">Tu ruta está vacía</string>
+    <string name="empty_route_message">Escribe una dirección o escanea la etiqueta del paquete.</string>
+    <string name="stop_marked">Marcada: %1$s</string>
+    <string name="undo">Deshacer</string>
+    <string name="reset_stop_confirm">«%1$s» volverá a estar pendiente y se borrará su resultado.</string>
+    <plurals name="stop_route_confirm">
+        <item quantity="one">Queda %1$d parada pendiente. Al volver a iniciar se recalcula el orden.</item>
+        <item quantity="other">Quedan %1$d paradas pendientes. Al volver a iniciar se recalcula el orden.</item>
+    </plurals>
+    <string name="location_off_title">La ubicación está apagada</string>
+    <string name="location_off_message">Actívala en los ajustes del móvil para ver tu posición y las indicaciones.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="start_without_gps">Seguir sin GPS</string>
+    <string name="menu_add_stop">Añadir parada</string>
+    <string name="menu_reset_demo">Crear ruta de ejemplo</string>
+    <string name="menu_clear_search">Limpiar búsqueda</string>
+    <string name="permission_location_needed">Se necesita el permiso de ubicación para seguir la ruta</string>
+    <string name="no_navigation_app">No hay ninguna app de navegación instalada</string>
+    <string name="share_route_subject">Mi ruta de reparto</string>
+    <string name="share_route_header">Ruta de reparto · %1$s · %2$s · %3$s</string>
+    <string name="share_route_line">%1$d. %2$s — %3$s (%4$s)</string>
+    <string name="route_reordered">Paradas reordenadas</string>
+    <string name="route_reset">Ruta de ejemplo creada</string>
+    <string name="speech_not_available">Reconocimiento de voz no disponible</string>
+
+    <!-- Popup de acción sobre parada -->
+    <string name="not_delivered">No entregado</string>
+    <string name="delivered">Entregado</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="view_edit_stop">Ver / editar parada</string>
+
+    <!-- Tipos de incidencia (mismo orden que TipoIncidencia) -->
+    <string name="incident_type_title">Tipo de incidencia</string>
+    <string name="incident_absent">Ausente / No contesta</string>
+    <string name="incident_wrong_address">Dirección incorrecta</string>
+    <string name="incident_damaged">Paquete dañado</string>
+    <string name="incident_rejected">Rechazo del cliente</string>
+    <string name="incident_no_access">Acceso denegado</string>
+    <string name="incident_other">Otro</string>
+    <string name="incident_absent_short">Ausente</string>
+    <string name="incident_wrong_address_short">Dir. incorrecta</string>
+    <string name="incident_damaged_short">Dañado</string>
+    <string name="incident_rejected_short">Rechazado</string>
+    <string name="incident_no_access_short">Sin acceso</string>
+    <string name="incident_quick_title">O marca la incidencia directamente</string>
+    <string name="incident_marked">Incidencia: %1$s</string>
+
+    <!-- Editar parada -->
+    <string name="edit_stop_title">Edita la parada</string>
+    <string name="completed">Marcar entregada</string>
+    <string name="door_code">El código de puerta es %1$s</string>
+    <string name="door_code_none">Añadir código de puerta</string>
+    <string name="door_code_dialog_title">Código de puerta</string>
+    <string name="note_placeholder">Sin notas para esta parada. Toca para añadir una.</string>
+    <string name="note_dialog_title">Nota de la parada</string>
+    <string name="localizador">Localizador</string>
+    <string name="localizador_empty">—</string>
+    <string name="packages">Paquetes</string>
+    <string name="order">Orden</string>
+    <string name="order_first">Primera</string>
+    <string name="order_auto">Automático</string>
+    <string name="order_last">Última</string>
+    <string name="type">Tipo</string>
+    <string name="type_delivery">Entrega</string>
+    <string name="type_pickup">Recogida</string>
+    <string name="arrival_time">Hora de llegada</string>
+    <string name="any_time">Cualquier hora</string>
+    <string name="stop_time">Tiempo en parada</string>
+    <string name="minutes_format">%1$d minutos</string>
+    <string name="change_address">Cambiar dirección</string>
+    <string name="duplicate_stop">Duplicar parada</string>
+    <string name="cd_help">Ayuda</string>
+    <string name="cd_decrease">Quitar un paquete</string>
+    <string name="cd_increase">Añadir un paquete</string>
+    <string name="stop_duplicated">Parada duplicada</string>
+    <string name="help_edit_stop">Aquí puedes ajustar los detalles de la parada. Pulsa \"Marcar entregada\" cuando entregues el paquete.</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">Perfil</string>
+    <string name="role_city">Repartidor · %1$s</string>
+    <string name="stat_deliveries">Entregas</string>
+    <string name="stat_incidents">Incidencias</string>
+    <string name="stat_km">Recorridos</string>
+    <string name="km_value">%1$s km</string>
+    <string name="summary_cta">Resumen del reparto</string>
+    <string name="summary_cta_sub">Ver estadísticas y exportar</string>
+    <string name="cd_avatar">Avatar</string>
+
+    <!-- Resumen -->
+    <string name="summary_title">Resumen del reparto</string>
+    <string name="route_completed">Ruta completada</string>
+    <string name="all_stops_done">¡Todas las paradas finalizadas! 🎉</string>
+    <string name="success_rate">Tasa de éxito</string>
+    <plurals name="delivered_of_total">
+        <item quantity="one">%1$d de %2$d entregado</item>
+        <item quantity="other">%1$d de %2$d entregados</item>
+    </plurals>
+    <string name="section_this_route">Esta ruta</string>
+    <string name="section_all_routes">Todas tus rutas</string>
+    <string name="tile_delivered">Entregados</string>
+    <string name="tile_incidents">Incidencias</string>
+    <string name="tile_pending">Pendientes</string>
+    <string name="weekly_deliveries">Entregas de los últimos 7 días</string>
+    <string name="incidents_section">Incidencias</string>
+    <string name="download_report">Descargar informe</string>
+    <string name="cd_weekly_chart">Entregas por día: %1$s</string>
+    <string name="send_by_mail">Enviar por correo</string>
+    <string name="mail_opened">¡Correo abierto!</string>
+    <string name="report_file_name">informe-%1$s.txt</string>
+    <string name="report_saved">Informe guardado</string>
+    <string name="report_save_error">No se pudo guardar el informe</string>
+    <string name="report_mail_subject">Informe — %1$s</string>
+    <string name="no_mail_app">No hay ninguna app de correo instalada</string>
+    <string name="cd_back">Volver</string>
+
+    <!-- Añadir parada / cambiar dirección -->
+    <string name="add_stop_title">Añadir parada</string>
+    <string name="address_hint">Dirección (calle, número, ciudad)</string>
+    <string name="recipient_hint">Destinatario</string>
+    <string name="add">Añadir</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="address_required">Escribe una dirección</string>
+    <string name="address_not_changed">Has salido antes de encontrar la dirección: no se ha cambiado</string>
+    <string name="searching_address">Buscando dirección…</string>
+    <string name="stop_added">Parada añadida</string>
+    <string name="address_updated">Dirección actualizada</string>
+
+    <!-- Servicio GPS -->
+    <string name="notif_channel_name">Seguimiento de ruta</string>
+    <string name="notif_channel_desc">Muestra que SmartRoute está registrando tu posición durante la ruta</string>
+    <string name="notif_title">Ruta en curso</string>
+    <string name="notif_text">SmartRoute está registrando tu posición</string>
+
+    <!-- Navegación guiada -->
+    <string name="nav_waiting_gps">Esperando señal GPS…</string>
+    <string name="nav_calculating">Sin indicaciones por carretera todavía: distancia en línea recta</string>
+    <string name="nav_no_permission">Sin permiso de ubicación · toca para darlo</string>
+    <string name="nav_location_off">Ubicación apagada · toca para activarla</string>
+    <string name="nav_no_signal">Sin señal GPS</string>
+    <string name="permission_blocked">Sin el permiso de ubicación no hay indicaciones. Puedes darlo en los ajustes de la app.</string>
+    <string name="nav_no_position">No se ha podido obtener tu posición</string>
+    <string name="nav_tap_to_finish">Toca para terminar la ruta</string>
+    <string name="nav_stop_without_coords">Sin ubicación en el mapa · toca para marcarla</string>
+    <string name="nav_next_stop_info">Siguiente: %1$s · %2$d min · llega %3$s</string>
+    <string name="nav_arrived">Has llegado a %1$s</string>
+    <string name="nav_tap_to_confirm">Toca para marcar la entrega</string>
+    <string name="nav_rerouting">Te has desviado: recalculando…</string>
+    <string name="nav_then">Después: %1$s</string>
+    <string name="open_in_google_maps">Google Maps</string>
+    <string name="waze">Waze</string>
+    <string name="waze_not_installed">Waze no está instalado: se abre Google Maps</string>
+    <string name="navigate_with">Navegar con</string>
+    <string name="mark_delivery">Marcar entrega</string>
+    <!-- Selección de dirección / avisos -->
+    <string name="choose_address">Elige la dirección</string>
+    <string name="address_far_warning">Esa dirección está a %1$s km de tu ruta. ¿Seguro que es correcta?</string>
+    <string name="choose_address_hint">Elige la dirección. Si no está, añade el código postal</string>
+    <string name="check_address">¿Es esta la dirección?</string>
+    <string name="check_address_message">%1$s\n\nSi no lo es, corrígela añadiendo el código postal.</string>
+    <string name="address_is_right">Sí, es esta</string>
+    <string name="fix_address">Corregir</string>
+    <string name="add_anyway">Añadir igualmente</string>
+    <string name="change_anyway">Cambiar igualmente</string>
+    <string name="address_option_far">%1$s\n(a %2$s km de tu ruta)</string>
+    <string name="address_not_found_confirm">No se ha encontrado. ¿Guardarla sin ubicación en el mapa?</string>
+    <string name="address_no_coords">Sin coordenadas: la parada no aparecerá en el mapa</string>
+    <string name="stop_no_location_badge">Sin ubicación</string>
+    <string name="stop_far_badge">Lejos de la ruta</string>
+
+    <!-- Contacto con el destinatario -->
+    <string name="call_recipient">Llamar</string>
+    <string name="whatsapp_recipient">WhatsApp</string>
+    <string name="recipient_none">Añadir destinatario</string>
+    <string name="phone_none">Añadir teléfono del destinatario</string>
+    <string name="phone_dialog_title">Teléfono del destinatario</string>
+    <string name="no_phone_app">No se puede llamar desde este dispositivo</string>
+    <string name="no_whatsapp">WhatsApp no está instalado</string>
+    <string name="whatsapp_message">Hola %1$s, soy tu repartidor. Estoy de camino con tu paquete.</string>
+    <string name="copied">Copiado al portapapeles</string>
+
+    <!-- Tema -->
+    <string name="theme">Tema</string>
+    <string name="theme_auto">Automático (sigue al sistema)</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+
+    <!-- Ganancias -->
+    <string name="earnings">Ganancias de hoy</string>
+    <plurals name="earnings_sub">
+        <item quantity="one">%1$d entrega × %2$s €</item>
+        <item quantity="other">%1$d entregas × %2$s €</item>
+    </plurals>
+    <string name="earnings_setup">Toca para poner tu tarifa por entrega</string>
+    <string name="rate_dialog_title">Tarifa por entrega (€)</string>
+    <string name="rate_hint">Ej.: 0,85</string>
+    <string name="rate_removed">Tarifa quitada: ya no se calculan las ganancias</string>
+    <string name="rate_invalid">Escribe un importe entre 0 y 100 €</string>
+    <string name="euros">%1$s €</string>
+
+    <!-- Ajustes -->
+    <string name="keep_screen_on">Pantalla siempre encendida</string>
+    <string name="keep_screen_on_sub">Durante la ruta, para no perder la navegación</string>
+    <string name="cd_center_on_me">Centrar en mi posición</string>
+    <string name="delete_stop">Eliminar parada</string>
+    <string name="delete_stop_confirm">¿Quitar «%1$s» de la ruta?</string>
+    <string name="delete">Eliminar</string>
+    <string name="stop_deleted">Parada eliminada</string>
+    <!-- Escaneo de etiquetas -->
+    <string name="scan_title">Escanear etiqueta</string>
+    <string name="scan_hint">Encuadra la etiqueta completa: se leen el código y la dirección</string>
+    <string name="scan_searching">Buscando datos en la etiqueta…</string>
+    <string name="scan_found">Datos leídos de la etiqueta</string>
+    <string name="scan_only_code">Solo se ha leído el código; acerca la dirección al marco</string>
+    <string name="scan_code">Nº %1$s</string>
+    <string name="scan_use">Añadir parada</string>
+    <string name="scan_use_partial">Añadir de todos modos</string>
+    <string name="scan_retry">Volver a escanear</string>
+    <string name="scan_torch">Linterna</string>
+    <string name="scan_permission_needed">Sin permiso de cámara no se pueden escanear etiquetas</string>
+    <string name="scan_camera_error">No se ha podido abrir la cámara</string>
+
+    <!-- Sesión -->
+    <string name="choose_user">¿Quién reparte hoy?</string>
+    <string name="choose_user_sub">Elige tu perfil para ver tus rutas</string>
+    <string name="new_user">Crear perfil</string>
+    <string name="new_user_title">Nuevo repartidor</string>
+    <string name="user_name">Nombre</string>
+    <string name="user_surname">Apellido</string>
+    <string name="user_city">Ciudad</string>
+    <string name="user_phone">Teléfono</string>
+    <string name="name_required">Escribe al menos el nombre</string>
+    <string name="user_created">Perfil creado</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logout_confirm">¿Salir de la cuenta de %1$s? Tus rutas se quedan guardadas.</string>
+    <string name="delete_user">Borrar este perfil</string>
+    <string name="delete_user_confirm">Se borrarán «%1$s» y todas sus rutas e historial. No se puede deshacer.</string>
+    <string name="cd_user_avatar">Avatar del repartidor</string>
+
+    <!-- Rutas -->
+    <string name="routes_title">Mis rutas</string>
+    <string name="new_route">Nueva ruta</string>
+    <string name="new_route_title">Crear ruta</string>
+    <string name="route_name">Nombre de la ruta</string>
+    <string name="route_name_hint">Ej.: Lunes mañana</string>
+    <string name="route_city_hint">Ciudad</string>
+    <string name="no_routes">Todavía no tienes rutas.\nCrea la primera para empezar a añadir paradas.</string>
+    <string name="route_active_chip">Activa</string>
+    <plurals name="route_meta_short">
+        <item quantity="one">%1$d parada · %2$s km</item>
+        <item quantity="other">%1$d paradas · %2$s km</item>
+    </plurals>
+    <plurals name="route_meta_short_city">
+        <item quantity="one">%1$d parada · %2$s km · %3$s</item>
+        <item quantity="other">%1$d paradas · %2$s km · %3$s</item>
+    </plurals>
+    <string name="route_created">Ruta creada</string>
+    <string name="create">Crear</string>
+    <string name="route_default_name">Ruta %1$d</string>
+    <string name="route_city_help">La ciudad ayuda a situar las direcciones que escanees en el sitio correcto.</string>
+    <string name="route_opened">Ruta abierta: %1$s</string>
+    <string name="route_open_error">No se pudo abrir la ruta</string>
+    <string name="route_deleted">Ruta eliminada</string>
+    <string name="route_duplicated">Ruta duplicada</string>
+    <string name="route_copy_suffix">(copia)</string>
+    <string name="delete_route_confirm">¿Borrar la ruta «%1$s» y sus paradas?</string>
+    <string name="rename_route">Renombrar</string>
+    <string name="duplicate_route">Duplicar</string>
+    <string name="open_route">Abrir</string>
+    <string name="cd_route_menu">Opciones de la ruta</string>
+
+    <string name="save_failed">No se pudo guardar. Libera espacio en el móvil y no cierres la app</string>
+
+    <!-- Cambiar el orden en plena ruta -->
+    <string name="go_now">Ir ahora a esta parada</string>
+    <string name="going_now">Siguiente parada: %1$s</string>
+    <string name="reoptimize_auto">Reoptimizar en cada parada</string>
+    <string name="reoptimize_auto_sub">Al marcar una parada, reordena las que quedan desde donde estés</string>
+    <string name="route_reoptimized">Paradas reordenadas</string>
+
+    <!-- Simulador (solo versión de pruebas) -->
+    <string name="menu_simulate">Simular recorrido</string>
+    <string name="simulate_to">¿A qué parada vas?</string>
+    <string name="simulate_stop">Terminar simulación</string>
+    <string name="simulate_need_route">Inicia la ruta y espera al GPS para simular</string>
+
+    <!-- Optimización del orden -->
+    <string name="optimizing">Optimizando…</string>
+    <string name="menu_optimize">Optimizar por carretera</string>
+    <string name="menu_auto_order_offline">Ordenar por cercanía (sin red)</string>
+    <string name="route_optimized">Paradas ordenadas por carretera</string>
+    <string name="route_optimized_offline">Sin conexión: orden aproximado en línea recta</string>
+    <string name="route_optimized_no_position">Ordenadas sin saber dónde estás: puede haber una ruta mejor</string>
+    <string name="route_optimized_long">Ruta muy larga: orden aproximado en línea recta</string>
+    <string name="route_optimize_nothing">No hay paradas pendientes que ordenar</string>
 </resources>
