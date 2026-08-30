@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9-11: solo se copia si el móvil cifra la copia (bloqueo de pantalla activado). -->
+<full-backup-content>
+    <include
+        domain="file"
+        path="."
+        requireFlags="clientSideEncryption" />
+    <include
+        domain="sharedpref"
+        path="."
+        requireFlags="clientSideEncryption" />
+</full-backup-content>
