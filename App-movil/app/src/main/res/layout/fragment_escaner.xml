@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escaneo de etiquetas de paquetería: lee el código de barras/QR y el texto impreso -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Marco guía: aquí se coloca la etiqueta -->
+    <View
+        android:id="@+id/marco"
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="150dp"
+        android:layout_marginEnd="28dp"
+        android:background="@drawable/bg_marco_escaner" />
+
+    <TextView
+        android:id="@+id/ayuda"
+        style="@style/Text.SmartRoute.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="396dp"
+        android:layout_marginEnd="28dp"
+        android:gravity="center"
+        android:shadowColor="#CC000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="6"
+        android:text="@string/scan_hint"
+        android:textColor="@android:color/white"
+        android:textSize="13sp" />
+
+    <!-- Barra superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cerrar"
+            style="@style/Widget.SmartRoute.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_close"
+            app:backgroundTint="#66000000"
+            app:icon="@drawable/ic_x"
+            app:iconSize="18dp"
+            app:iconTint="@android:color/white" />
+
+        <TextView
+            style="@style/Text.SmartRoute.SemiBold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/scan_title"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_linterna"
+            style="@style/Widget.SmartRoute.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/scan_torch"
+            app:backgroundTint="#66000000"
+            app:icon="@drawable/ic_flash"
+            app:iconSize="18dp"
+            app:iconTint="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Resultado: lo que se ha leído de la etiqueta -->
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_sheet_top"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
+
+        <TextView
+            android:id="@+id/estado"
+            style="@style/Text.SmartRoute.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/scan_searching" />
+
+        <TextView
+            android:id="@+id/txt_direccion"
+            style="@style/Text.SmartRoute.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textSize="17sp"
+            android:visibility="gone"
+            tools:text="Calle Mayor 12, 3ºA"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/txt_zona"
+            style="@style/Text.SmartRoute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="28013 Madrid"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/txt_destinatario"
+            style="@style/Text.SmartRoute.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Juan Pérez García · +34611223344"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/txt_codigo"
+            style="@style/Text.SmartRoute.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:visibility="gone"
+            tools:text="Nº 1234567890123"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_usar"
+                style="@style/Widget.SmartRoute.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:enabled="false"
+                android:text="@string/scan_use" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reintentar"
+                style="@style/Widget.SmartRoute.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/scan_retry" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
