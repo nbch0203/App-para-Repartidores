@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EditStopScreen del prototipo (image-10): franja de mapa + tarjeta blanca con los campos de la parada -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_map"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Franja de mapa con el pin de la parada -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:background="@color/bg_map">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="40dp"
+            android:background="@color/card" />
+
+        <ImageView
+            android:id="@+id/pin_cabecera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="70dp"
+        android:background="@drawable/bg_sheet_top"
+        android:elevation="8dp"
+        android:orientation="vertical">
+
+        <!-- Cabecera fija: volver / título / ayuda -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:id="@+id/btn_volver"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:padding="14dp"
+                android:src="@drawable/ic_arrow_left"
+                app:tint="@color/text" />
+
+            <TextView
+                style="@style/Text.SmartRoute.SemiBold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/edit_stop_title"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/btn_help"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_help"
+                android:padding="14dp"
+                android:src="@drawable/ic_help_circle"
+                app:tint="@color/muted" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="40dp">
+
+                <!-- Color de la parada -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/punto_color"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:background="@drawable/bg_dot" />
+
+                    <TextView
+                        android:id="@+id/nombre_color"
+                        style="@style/Text.SmartRoute.Medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:maxLines="1"
+                        android:textColor="@color/muted"
+                        android:textSize="13sp"
+                        tools:text="Naranja" />
+
+                    <!-- Nº de paquete (el del código de barras si la parada vino de un escaneo) -->
+                    <TextView
+                        android:id="@+id/txt_paquete"
+                        style="@style/Text.SmartRoute.SemiBold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text"
+                        android:textSize="13sp"
+                        tools:text="PKG-001" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/direccion"
+                    style="@style/Text.SmartRoute.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    tools:text="Calle Gral. Gabriel Hernández 56" />
+
+                <TextView
+                    android:id="@+id/zona"
+                    style="@style/Text.SmartRoute"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    tools:text="Doctores, Cuauhtémoc, 06720" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_google_maps"
+                    style="@style/Widget.SmartRoute.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/open_in_google_maps"
+                    app:icon="@drawable/ic_navigation"
+                    app:iconGravity="textStart"
+                    app:iconSize="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_completada"
+                    style="@style/Widget.SmartRoute.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="14dp"
+                    android:text="@string/completed"
+                    app:icon="@drawable/ic_package_check"
+                    app:iconGravity="textStart"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/success_dark" />
+
+                <!-- Destinatario -->
+                <LinearLayout
+                    android:id="@+id/fila_destinatario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card_alt_14"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_user"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        android:id="@+id/txt_destinatario"
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/muted"
+                        android:textSize="13sp"
+                        tools:text="Juan Pérez García" />
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/subtle" />
+                </LinearLayout>
+
+                <!-- Teléfono del destinatario: tocar para editarlo, botones para llamar / WhatsApp -->
+                <LinearLayout
+                    android:id="@+id/fila_telefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card_alt_14"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        android:id="@+id/txt_telefono"
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/muted"
+                        android:textSize="13sp"
+                        tools:text="+34 611 111 111" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_llamar"
+                        style="@style/Widget.SmartRoute.IconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/call_recipient"
+                        app:icon="@drawable/ic_phone"
+                        app:iconSize="17dp"
+                        app:iconTint="@color/primary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_whatsapp"
+                        style="@style/Widget.SmartRoute.IconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/whatsapp_recipient"
+                        app:icon="@drawable/ic_message_circle"
+                        app:iconSize="17dp"
+                        app:iconTint="@color/success_dark" />
+                </LinearLayout>
+
+                <!-- Código de puerta -->
+                <LinearLayout
+                    android:id="@+id/fila_codigo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card_alt_14"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_key"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        android:id="@+id/txt_codigo"
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/muted"
+                        android:textSize="13sp"
+                        tools:text="El código de puerta es 1684" />
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/subtle" />
+                </LinearLayout>
+
+                <!-- Nota -->
+                <TextView
+                    android:id="@+id/txt_nota"
+                    style="@style/Text.SmartRoute"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:lineSpacingMultiplier="1.3"
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    tools:text="El destinatario no está en casa hoy, deja el paquete en portería si es posible." />
+
+                <!-- Localizador -->
+                <include
+                    android:id="@+id/campo_localizador"
+                    layout="@layout/row_campo_edicion" />
+
+                <!-- Paquetes (stepper) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_layers"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/packages"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_menos"
+                        style="@style/Widget.SmartRoute.IconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/cd_decrease"
+                        app:icon="@drawable/ic_minus"
+                        app:iconSize="13dp"
+                        app:iconTint="@color/text"
+                        app:strokeColor="@color/border"
+                        app:strokeWidth="1dp" />
+
+                    <TextView
+                        android:id="@+id/txt_paquetes"
+                        style="@style/Text.SmartRoute.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="12dp"
+                        android:minWidth="20dp"
+                        android:gravity="center"
+                        android:textSize="15sp"
+                        tools:text="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_mas"
+                        style="@style/Widget.SmartRoute.IconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/cd_increase"
+                        app:icon="@drawable/ic_plus"
+                        app:iconSize="13dp"
+                        app:iconTint="@color/text"
+                        app:strokeColor="@color/border"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider" />
+
+                <!-- Orden -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_align_left"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/order"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/grupo_orden"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="31dp"
+                    android:layout_marginBottom="4dp"
+                    app:chipSpacingHorizontal="4dp"
+                    app:selectionRequired="true"
+                    app:chipSpacingVertical="0dp"
+                    app:singleLine="false"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_primera"
+                        style="@style/Widget.SmartRoute.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/order_first" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_auto"
+                        style="@style/Widget.SmartRoute.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/order_auto" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_ultima"
+                        style="@style/Widget.SmartRoute.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/order_last" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider" />
+
+                <!-- Tipo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_arrow_up_circle"
+                        app:tint="@color/muted" />
+
+                    <TextView
+                        style="@style/Text.SmartRoute"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/type"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/grupo_tipo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="31dp"
+                    android:layout_marginBottom="4dp"
+                    app:chipSpacingHorizontal="4dp"
+                    app:selectionRequired="true"
+                    app:chipSpacingVertical="0dp"
+                    app:singleLine="false"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_entrega"
+                        style="@style/Widget.SmartRoute.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/type_delivery" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_recogida"
+                        style="@style/Widget.SmartRoute.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/type_pickup" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider" />
+
+                <include
+                    android:id="@+id/campo_hora"
+                    layout="@layout/row_campo_edicion" />
+
+                <include
+                    android:id="@+id/campo_tiempo"
+                    layout="@layout/row_campo_edicion" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@color/divider" />
+
+                <!-- Acciones extra -->
+                <include
+                    android:id="@+id/accion_direccion"
+                    layout="@layout/row_accion" />
+
+                <include
+                    android:id="@+id/accion_duplicar"
+                    layout="@layout/row_accion" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_eliminar"
+                    style="@style/Widget.SmartRoute.Button.Danger"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/delete_stop"
+                    app:icon="@drawable/ic_x"
+                    app:iconGravity="textStart"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/error_dark" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

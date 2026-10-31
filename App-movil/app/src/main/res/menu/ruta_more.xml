@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_routes"
+        android:title="@string/routes_title" />
+    <item
+        android:id="@+id/menu_optimize"
+        android:title="@string/menu_optimize" />
+    <item
+        android:id="@+id/menu_scan"
+        android:title="@string/scan_title" />
+    <item
+        android:id="@+id/menu_add_stop"
+        android:title="@string/menu_add_stop" />
+    <item
+        android:id="@+id/menu_share"
+        android:title="@string/share_route" />
+    <item
+        android:id="@+id/menu_auto_order"
+        android:title="@string/menu_auto_order_offline" />
+    <item
+        android:id="@+id/menu_clear_search"
+        android:title="@string/menu_clear_search" />
+    <item
+        android:id="@+id/menu_reset_demo"
+        android:title="@string/menu_reset_demo" />
+    <!-- Solo visible en la versión de pruebas -->
+    <item
+        android:id="@+id/menu_simulate"
+        android:title="@string/menu_simulate"
+        android:visible="false" />
+</menu>

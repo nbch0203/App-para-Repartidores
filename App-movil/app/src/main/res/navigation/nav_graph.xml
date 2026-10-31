@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/ruta_graph">
+
+    <!-- Pestaña Ruta -->
+    <navigation
+        android:id="@+id/ruta_graph"
+        app:startDestination="@id/rutaFragment">
+
+        <fragment
+            android:id="@+id/rutaFragment"
+            android:name="com.example.smartroute.ui.ruta.RutaFragment"
+            android:label="@string/nav_ruta">
+            <action
+                android:id="@+id/action_ruta_to_rutas"
+                app:destination="@id/rutasFragment"
+                app:enterAnim="@anim/slide_in_right"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/slide_out_right" />
+            <action
+                android:id="@+id/action_ruta_to_escaner"
+                app:destination="@id/escanerFragment"
+                app:enterAnim="@anim/fade_in"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/fade_out" />
+            <action
+                android:id="@+id/action_ruta_to_editar"
+                app:destination="@id/editarParadaFragment"
+                app:enterAnim="@anim/slide_in_up"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/slide_out_down" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/rutasFragment"
+            android:name="com.example.smartroute.ui.rutas.RutasFragment"
+            android:label="@string/routes_title" />
+
+        <fragment
+            android:id="@+id/escanerFragment"
+            android:name="com.example.smartroute.ui.ruta.EscanerFragment"
+            android:label="@string/scan_title" />
+
+        <fragment
+            android:id="@+id/editarParadaFragment"
+            android:name="com.example.smartroute.ui.ruta.EditarParadaFragment"
+            android:label="@string/edit_stop_title">
+            <argument
+                android:name="paradaId"
+                app:argType="long" />
+        </fragment>
+    </navigation>
+
+    <!-- Pestaña Perfil (incluye Resumen para que la pestaña siga marcada) -->
+    <navigation
+        android:id="@+id/perfil_graph"
+        app:startDestination="@id/perfilFragment">
+
+        <fragment
+            android:id="@+id/perfilFragment"
+            android:name="com.example.smartroute.ui.perfil.PerfilFragment"
+            android:label="@string/nav_perfil">
+            <action
+                android:id="@+id/action_perfil_to_resumen"
+                app:destination="@id/resumenFragment"
+                app:enterAnim="@anim/slide_in_right"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/slide_out_right" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/resumenFragment"
+            android:name="com.example.smartroute.ui.resumen.ResumenFragment"
+            android:label="@string/summary_title" />
+    </navigation>
+</navigation>
