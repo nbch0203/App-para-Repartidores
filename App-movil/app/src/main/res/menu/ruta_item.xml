@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_ruta_abrir"
+        android:title="@string/open_route" />
+    <item
+        android:id="@+id/menu_ruta_renombrar"
+        android:title="@string/rename_route" />
+    <item
+        android:id="@+id/menu_ruta_duplicar"
+        android:title="@string/duplicate_route" />
+    <item
+        android:id="@+id/menu_ruta_borrar"
+        android:title="@string/delete" />
+</menu>
