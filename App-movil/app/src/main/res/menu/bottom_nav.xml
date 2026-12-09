@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los ids coinciden con los grafos anidados de nav_graph.xml para que NavigationUI los enlace -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@id/ruta_graph"
+        android:icon="@drawable/ic_map_pin"
+        android:title="@string/nav_ruta" />
+    <item
+        android:id="@id/perfil_graph"
+        android:icon="@drawable/ic_user"
+        android:title="@string/nav_perfil" />
+</menu>
