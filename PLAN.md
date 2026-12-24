@@ -2,12 +2,12 @@
 
 
 
-No hagas TU los commits pidele al usuario un nombre para los commits junto a un resumen de cambios
+Los commits se hacen solo cuando el usuario los pide: uno por cambio grande, con prefijo (Add, Fix, Docs, CI…).
 
 Objetivo: llevar la interfaz del prototipo de diseño
 a la app Android nativa de `App-movil/` (Java + XML + Material 3).
 
-Fecha del plan: 2026-09-19.
+Fecha del plan: 2026-09-19. Última actualización: 2026-12-24 (estado actual en §16).
 
 ---
 
@@ -18,7 +18,7 @@ Fecha del plan: 2026-09-19.
 | Stack UI         | **Java + XML Views + Material Components 3** (lo que ya había)                           | Migrar a Kotlin/Compose sería reescribir el proyecto; el diseño mapea directo a`BottomSheetBehavior`, `RecyclerView`, `ChipGroup`, `BottomNavigationView`, `MaterialSwitch`.                                                        |
 | Mapa | **osmdroid + tiles de OpenStreetMap** (sin API key) | Cambiado el 2026-09-19: Google Maps exigía clave y cuenta de Google Cloud; CARTO también pasó a exigir clave. OSM sirve tiles gratis si el User-Agent identifica la app (`SmartRoute/1.0 (Android; …)`; los `com.example.*` genéricos se bloquean). En modo oscuro se aplica un filtro de color a los tiles. |
 | Arquitectura     | 1 Activity + Fragments +**Navigation Component**, `ViewModel` + `LiveData` compartido | `RutaViewModel` es el equivalente al `useState` del root de React.                                                                                                                                                                          |
-| Persistencia     | **Gson → JSON en `filesDir`** vía `Serializacion`                                   | Suficiente para 8-30 paradas/ruta; Room queda como mejora futura.                                                                                                                                                                               |
+| Persistencia     | **Gson → JSON en `filesDir`** vía `AlmacenJson`                                     | Suficiente para 8-30 paradas/ruta; Room queda como mejora futura.                                                                                                                                                                               |
 | Gráfica semanal | `View` personalizada con `Canvas`                                                           | Evita depender de MPAndroidChart (sin mantener, requiere JitPack).                                                                                                                                                                              |
 | Geocodificación | `android.location.Geocoder`                                                                   | Gratis, sin key; sirve para "Añadir parada" / "Cambiar dirección".                                                                                                                                                                            |
 
@@ -56,17 +56,21 @@ Fecha del plan: 2026-09-19.
 
 ```
 com.example.smartroute/
-├── SmartRouteApp.java                // Application: modo oscuro + repositorio
-├── MainActivity.java                 // host: BottomNavigationView + NavHostFragment
-├── models/        Parada, EstadoParada, TipoIncidencia, Ruta, Incidencia, Usuario, Reporte
-├── data/          RutaRepository, Serializacion (Gson), Preferencias, DatosSemilla
+├── SmartRouteApp, MainActivity
+├── models/        Parada, EstadoParada, TipoIncidencia, Ruta, RutaCalculada, FichaRuta, IndiceRutas,
+│                  Usuario, Reporte, DiaHistorico, DatosEtiqueta
+├── data/          RutaRepository, RepositorioRutas, RepositorioUsuarios, AlmacenJson, Historial, Sesion,
+│                  Preferencias, DatosSemilla, MigracionUsuarios, Serializacion (solo lee el formato antiguo)
 ├── viewmodel/     RutaViewModel
 ├── ui/ruta/       RutaFragment, ParadaAdapter, AccionParadaBottomSheet, IncidenciaBottomSheet,
-│                  EditarParadaFragment, AnadirParadaDialog
+│                  EditarParadaFragment, AnadirParadaDialog, EscanerFragment
+├── ui/rutas/      RutasFragment, RutaAdapter
 ├── ui/perfil/     PerfilFragment
 ├── ui/resumen/    ResumenFragment, GraficaSemanalView
-├── service/       GpsTrackingService, UbicacionLiveData
-└── util/          MarcadorUtils, DistanciaUtils, Formatos
+├── ui/sesion/     SesionActivity, UsuarioAdapter
+├── service/       GpsTrackingService, UbicacionLiveData, Simulador
+└── util/          EnrutadorOsrm, OrdenOptimo, OptimizadorRuta, Navegador, NavegacionExterna, GeocoderUtils,
+                   EtiquetaParser, UbicacionPuntual, Contacto, MarcadorUtils, DistanciaUtils, Formatos
 ```
 
 ---
@@ -76,16 +80,12 @@ com.example.smartroute/
 ### Fase 0 — Sanear repo y proyecto  ✅
 
 - [X] `.gitignore`: `gradle/` → `.gradle/`; dejar de ignorar `gradlew*` y `gradle/wrapper`.
-- [X] `gradle/wrapper/gradle-wrapper.properties` creado (Android Studio regenera el jar al sincronizar).
+- [X] `gradle/wrapper/gradle-wrapper.properties` creado y `gradle-wrapper.jar` versionado.
 - [X] Corregir bugs: setters de `Ruta`, campos `static` de `Usuario`, servicio GPS sin `startForeground`.
 - [X] Catálogo de dependencias: osmdroid, lifecycle-viewmodel/livedata, navigation, recyclerview, gson.
 - [X] Manifest: permisos de foreground service / notificaciones / red.
-- [ ] **Pendiente de tu confirmación — repo anidado.** `App-para-Repartidores/` tiene su propio `.git`
-  (2 commits sobre el mismo `Initial commit` que el repo raíz). Opciones:
-  - **A) Unificar en el raíz conservando historial** (desde `D:\App-para-Repartidores`):
-  ``git fetch ./App-para-Repartidores main:inner-main git merge --allow-unrelated-histories inner-main   # o rebase rm -rf App-para-Repartidores/.git``
-  - **B) Mantener `App-para-Repartidores/` como repo independiente** y añadirlo al `.gitignore` del raíz.
-- [ ] En este PC: instalar Android Studio (trae JDK 17, requerido por AGP 9) y ajustar `local.properties`.
+- [X] Repo anidado: unificado el 24/12/2026 en un único repositorio en la carpeta raíz.
+- [X] En este PC: JDK 17, SDK de Android y `local.properties` ajustados.
 
 ### Fase 1 — Sistema de diseño  ✅
 
@@ -112,38 +112,39 @@ Editar parada (pantalla completa), popup Entregado / No entregado, selector de t
 
 ### Fase 6 — Perfil y Resumen  ✅
 
-Tarjeta de perfil con estadísticas reales, modo oscuro persistido, resumen con tasa de éxito, tiles,
+Tarjeta de perfil con estadísticas reales, tema Automático / Claro / Oscuro, resumen con tasa de éxito, tiles,
 gráfica semanal, lista de incidencias, descargar informe (.txt) y enviar por correo.
 
 ### Fase 7 — GPS y navegación real  ✅
 
 Servicio en primer plano con notificación, posición propia en el mapa, "Siguiente parada" abre Google Maps
-en modo navegación, distancia/ETA calculadas, compartir ruta como texto.
+o Waze en modo navegación, distancia/ETA calculadas, compartir ruta como texto.
 
 ### Fase 8 — Añadir / buscar paradas  ✅
 
-Búsqueda filtra la lista; menú ⋮ → añadir parada (Geocoder), ordenar automáticamente (vecino más cercano),
-restaurar ruta demo; duplicar parada; cambiar dirección.
+Búsqueda filtra la lista; menú ⋮ → añadir parada (Geocoder), ordenar por carretera o por cercanía sin red,
+crear ruta de ejemplo; duplicar parada; cambiar dirección.
 
 ### Fase 9 — Pulido y release  ◐
 
 - [X] Textos en `strings.xml`, `contentDescription`, animaciones de transición.
 - [X] Tests unitarios de `Reporte`, `DistanciaUtils` y `Ruta`.
 - [X] Reglas ProGuard para Gson (`proguard-rules.pro`).
-- [x] Probado en Redmi Note 13 (mapa OSM, modo oscuro automático). Pendiente probar GPS en ruta y exportar informe.
-- [ ] Icono de la app propio, `minifyEnabled` en release.
+- [x] Probado en Redmi Note 13 (mapa OSM, modo oscuro automático). Pendiente probar GPS en ruta real y exportar informe.
+- [X] Icono de la app propio (24/12/2026).
+- [ ] `minifyEnabled` en release.
 
 ## 5. Fuera del alcance v1
 
-Rutas reales por calles (Directions API, de pago), "Cargar vehículo", "Ajustar", notificaciones push,
-compartir en tiempo real con backend, pantallas de Notificaciones / Soporte.
+Tráfico y radares dentro del mapa propio (los dan Google Maps o Waze al navegar), "Cargar vehículo", "Ajustar",
+notificaciones push, compartir en tiempo real con backend, pantallas de Notificaciones / Soporte.
 
 ---
 
 ## 6. Cómo compilar
 
 **Android Studio (recomendado):** abrir la carpeta `App-movil/`, dejar que sincronice
-(regenera `gradle-wrapper.jar` si falta), `Run ▶`. Requiere JDK 17 (lo trae Android Studio) y
+`Run ▶`. Requiere JDK 17 (lo trae Android Studio) y
 la plataforma **Android 36.1** (`compileSdk 36`, `minorApiLevel 1`), que el SDK Manager descarga solo.
 
 **Línea de comandos:**
@@ -152,7 +153,7 @@ la plataforma **Android 36.1** (`compileSdk 36`, `minorApiLevel 1`), que el SDK 
 cd App-movil
 # local.properties → sdk.dir=<ruta a tu Android SDK>
 gradlew :app:assembleDebug          # APK en app/build/outputs/apk/debug/
-gradlew :app:testDebugUnitTest      # tests de Reporte / DistanciaUtils
+gradlew :app:testDebugUnitTest      # tests unitarios
 ```
 
 `local.properties` NO se versiona: cada máquina pone su `sdk.dir`. En Windows usa barras `/`
@@ -367,8 +368,8 @@ respuesta: waypoints[i].waypoint_index = 0, 4, 2, 3, 1   →   ORIGEN → A → 
 `OptimizadorRuta` (lógica pura, sin Android) arma el resultado en este orden: **completadas** (intactas) →
 **PRIMERA** → **AUTOMÁTICO reordenadas por OSRM** → sin coordenadas → **ÚLTIMA**. Si el orden recibido es
 incoherente —índice repetido o fuera de rango, lo que pasa cuando el GPS se engancha al mismo nodo que una
-parada— devuelve `null` y se cae al orden en línea recta. Con más de 99 pendientes: pre-orden greedy y se
-afina el primer lote, que es el que se va a recorrer ahora.
+parada— devuelve `null` y se cae al orden en línea recta. Si se pasa de 100 puntos (paradas + posición):
+línea recta para todas.
 
 Al iniciar ruta **primero se reordena y después se marca iniciada**, para que la navegación no arranque con
 el orden viejo; si todavía no hay fix de GPS se pide una lectura puntual con `UbicacionPuntual.pedir`.
@@ -378,8 +379,8 @@ disponible en el menú ⋮ como opción sin red.
 **Sin tráfico**: ningún servicio gratuito lo ofrece. OSRM ordena por tiempo de conducción respetando
 sentidos, que es lo que de verdad cambia el recorrido en ciudad.
 
-`optimizarPorCarretera` devuelve un **enum `ResultadoOrden`** (`POR_CARRETERA`, `APROXIMADO`, `PARCIAL`,
-`SIN_PARADAS`, `EN_CURSO`) con un aviso distinto para cada caso. Antes eran dos booleanos y "no hay nada que
+`optimizarPorCarretera` devuelve un **enum `ResultadoOrden`** (`POR_CARRETERA`, `SIN_POSICION`, `APROXIMADO`,
+`RUTA_LARGA`, `SIN_CAMBIOS`, `SIN_PARADAS`, `EN_CURSO`, `CANCELADO`) con un aviso distinto para cada caso. Antes eran dos booleanos y "no hay nada que
 ordenar" se anunciaba como éxito por carretera: el repartidor se fiaba de un orden que nadie había calculado.
 
 ### 14.4 El desplegable se recoge del todo
@@ -389,9 +390,9 @@ posición intermedia:
 
 | Estado | Altura visible |
 |---|---|
-| Recogido | `sheet_peek_min` = **64 dp**, solo el asa → el mapa se ve entero |
+| Recogido | **48 dp**, solo el asa → el mapa se ve entero |
 | Medio | 58 % (40 % navegando) |
-| Expandido | hasta 100 dp del borde superior |
+| Expandido | hasta 100 dp del borde superior, o justo debajo de la maniobra si ocupa más |
 
 El asa cicla entre las tres. En cada cambio se recalculan la altura del mapa, la posición del botón de
 centrar (con tope para que no se solape con la tarjeta de navegación) y el relleno inferior de la lista.
@@ -407,7 +408,7 @@ No se usa `hideable`: un deslizamiento accidental dejaría el panel irrecuperabl
 | Fichero | Qué asegura |
 |---|---|
 | `OptimizadorRutaTest` (9) | invariante de que no se pierde ni se duplica ninguna parada; se rechaza un orden con índice repetido, fuera de rango o de longitud incorrecta; PRIMERA/ÚLTIMA y las ya entregadas no se mueven; el troceado en lotes no pierde nada |
-| `util/EnrutadorTripTest` (7) | `waypoint_index` se lee en orden de entrada; `trips` se parsea como `routes`; aplicado a la ruta deja las paradas en el orden óptimo; `TooBig` y `NoTrips` devuelven `null` en vez de lanzar |
+| `util/EnrutadorTablaTest` y `util/OrdenOptimoTest` | desde el 24/12/2026 sustituyen a `EnrutadorTripTest`: lectura de la tabla de tiempos y cálculo del orden |
 | `data/DatosPorUsuarioTest` (14) | las rutas de un usuario no se ven desde otro; duplicar **clona** las paradas (marcar entregada en la copia no toca la original); el índice perdido se reconstruye; los ids nunca se repiten |
 | `data/HistorialPorRutaTest` (10) | dos rutas el mismo día **suman**; abrir una ruta vacía no borra lo ya entregado hoy; se purga lo anterior a 120 días |
 
@@ -445,7 +446,7 @@ Tres auditorías independientes (datos, ruta/GPS, pantallas) más un recorrido e
 - [x] Escáner: no confundir remitente y destinatario, no mutilar nombres, reconocer "C/ MAYOR 12", teléfono correcto.
 - [x] Cambiar dirección no conserva las coordenadas antiguas; piso y puerta no se pierden.
 - [x] La ciudad de la ruta orienta la búsqueda cuando no hay otra referencia.
-- [x] La navegación solo dice "Has llegado" en la parada que toca.
+- [x] La navegación solo dice "Has llegado" en la parada que toca, o en otra pendiente si te detienes en ella.
 
 **Bloque 3 — GPS y navegación fiables**
 - [x] El servicio GPS sigue siempre a la ruta: se recupera al reabrir y se apaga al cambiar o terminar.
@@ -460,7 +461,7 @@ Tres auditorías independientes (datos, ruta/GPS, pantallas) más un recorrido e
 - [x] Objetivos táctiles de 48 dp, contraste AA en claro y oscuro, paneles con scroll.
 - [x] Tarifa con coma decimal, "pantalla encendida" que no se apaga sola, informe que no sale vacío, WhatsApp con prefijo.
 
-**Fuera de alcance**: backend y seguimiento en tiempo real, tráfico, icono propio, minificar la versión release.
+**Fuera de alcance**: backend y seguimiento en tiempo real, tráfico, minificar la versión release.
 
 ### 15.1 Verificación (2026-12-23)
 
@@ -472,7 +473,7 @@ El QA encontró además, y quedó corregido:
 - "Has llegado" también a 35 m de la parada, no solo del final del trazado en la calzada.
 - El GPS arranca si el permiso se concede con la ruta en curso; aviso de "Sin permiso" / "Ubicación apagada".
 - La hoja de entrega enseña destinatario, código de puerta y nota, y deja editar la parada en ruta.
-- Botones Iniciar / Parar / Siguiente siempre visibles; "Siguiente parada" abre su hoja de entrega.
+- Botones Iniciar / Parar / Siguiente siempre visibles. "Siguiente parada" abre Google Maps o Waze y, al llegar, pasa a "Marcar entrega" (24/12/2026).
 - Paradas añadidas sin red: marca "Sin ubicación" y se sitúan solas al volver la conexión.
 - App fijada en vertical: en horizontal no cabían la lista ni los botones.
 
@@ -480,5 +481,32 @@ El QA encontró además, y quedó corregido:
 "Sin señal GPS" con pérdida real, batería, llamada/WhatsApp/correo, migración desde la versión con `ruta.json`, y
 cambiar de ruta justo mientras se calcula el orden (solo cubierto por tests).
 
-**Menores pendientes**: con letra 1.5 o pantalla de 720x1280 el panel desplegado tapa parte de la tarjeta de
-navegación; "Mis rutas" puede mostrar otros km que la ruta en curso; borrar la ruta en curso no avisa de que lo está.
+**Menores pendientes**: ninguno; los tres que quedaban (panel sobre la maniobra, km de "Mis rutas" y aviso al
+borrar la ruta en curso) se corrigieron el 24/12/2026.
+
+## 16. Estado actual (2026-12-24)
+
+**Añadido desde la auditoría**
+- [x] Orden óptimo con la tabla de tiempos de OSRM y cálculo propio (`OrdenOptimo`), respetando la última parada.
+- [x] "Ir ahora a esta parada", para cuando un cliente espera antes; reordena el resto.
+- [x] "Reoptimizar en cada parada" (Perfil, apagado por defecto).
+- [x] Navegación con Google Maps o Waze a un toque. El mapa de dentro sigue siendo OpenStreetMap.
+- [x] "Simular recorrido" (solo en la versión de pruebas), para probar sin moverse.
+- [x] Icono propio: la ruta dibuja una S y acaba en un pin.
+- [x] GitHub Actions: tests, APK firmado y versión en Releases con cada cambio de la app en `main` o `Desarrollo`.
+- [x] README y prototipo del diseño en `diseno/index.html`.
+
+**Revisión del diseño (24/12/2026)**: claro, oscuro y letra al 150 %, en emulador. Corregido:
+- El panel desplegado tapaba la maniobra, también con letra normal; ahora se para debajo.
+- La distancia al giro, el dato que se mira conduciendo, pasa de 12 a 20 sp y en blanco.
+- Los números de parada, en el color de la paleta, bajaban hasta 2,2:1 de contraste; ahora van en el color del texto.
+- La hoja de entrega mostraba la hora actual; ahora, la de llegada prevista o la de entrega.
+- "Mis rutas": la activa arriba, después las más recientes, con fecha para distinguir las del mismo nombre.
+- Interruptores apagados visibles, textos sin cortar con letra grande y "Limpiar búsqueda" solo si hay búsqueda.
+
+**Pendiente**
+- [ ] Probar en la calle: conducción y desvíos, pérdida de GPS, batería, etiqueta real, llamada, WhatsApp y correo.
+- [ ] Waze (no está instalado en los móviles de prueba) y migración desde la versión con `ruta.json`.
+- [ ] Reducir la versión release (`minifyEnabled`).
+- [ ] Rutas de más de unas 98 paradas: por encima solo se ordenan en línea recta.
+
