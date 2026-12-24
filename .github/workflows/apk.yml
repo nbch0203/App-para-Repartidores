@@ -1,0 +1,53 @@
+name: APK
+
+on:
+  push:
+    branches: [main, Desarrollo]
+    tags: ['v*']
+
+permissions:
+  contents: write # para publicar el APK en Releases
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: App-movil
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      # Sin una firma fija, Android no deja instalar un APK nuevo encima del anterior.
+      - name: Preparar la firma
+        env:
+          DEBUG_KEYSTORE: ${{ secrets.DEBUG_KEYSTORE }}
+        run: |
+          if [ -z "$DEBUG_KEYSTORE" ]; then
+            echo "::warning::Falta el secreto DEBUG_KEYSTORE: este APK no podrá actualizar a otro ya instalado"
+            exit 0
+          fi
+          mkdir -p ~/.android
+          echo "$DEBUG_KEYSTORE" | base64 --decode > ~/.android/debug.keystore
+
+      - name: Tests y APK
+        run: |
+          ./gradlew --parallel :app:testDebugUnitTest :app:assembleDebug --console=plain
+          cp app/build/outputs/apk/debug/app-debug.apk SmartRoute.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: App-movil/SmartRoute.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" SmartRoute.apk --generate-notes

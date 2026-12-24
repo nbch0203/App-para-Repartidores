@@ -30,7 +30,7 @@ App Android para organizar el reparto del día: ordena las paradas, guía al rep
 | Ubicación | Google Play Services Location |
 | Escáner | CameraX y ML Kit |
 | Datos | JSON local con Gson |
-| Compilación y tests | Gradle 9.1, JUnit 4 |
+| Compilación y tests | Gradle 9.1, JUnit 4, GitHub Actions |
 
 No necesita claves de API.
 
@@ -61,6 +61,15 @@ Las clases de datos comunes (`Ruta`, `Parada`, `Incidencia`…) están en `model
 
 ## Instalación
 
+### En el móvil
+
+1. Descarga `SmartRoute.apk` desde [Releases](https://github.com/nbch0203/App-para-Repartidores/releases/latest).
+2. Ábrelo y permite instalar aplicaciones de ese origen cuando Android lo pida.
+
+Funciona en móviles con Android 8.0 o superior y procesador ARM (32 o 64 bits).
+
+### Desde el código
+
 **Requisitos:** JDK 17, Android SDK 36.1 y un móvil o emulador con Android 8.0 o superior. El móvil debe tener activada la depuración USB.
 
 1. Clona la rama `Desarrollo`:
@@ -72,7 +81,7 @@ Las clases de datos comunes (`Ruta`, `Parada`, `Incidencia`…) están en `model
 2. Abre la carpeta `App-para-Repartidores/App-movil` en Android Studio y espera a que sincronice Gradle.
 3. Elige el dispositivo y pulsa **Run**.
 
-### Desde la terminal
+#### Desde la terminal
 
 Indica antes dónde está el SDK con la variable `ANDROID_HOME` o con `sdk.dir` en `App-movil/local.properties`.
 
@@ -83,6 +92,15 @@ cd App-para-Repartidores/App-movil
 ```
 
 En Windows usa `.\gradlew.bat` en lugar de `./gradlew`.
+
+### Publicar un APK
+
+GitHub Actions pasa los tests y genera el APK en cada push a `main` o `Desarrollo` (se descarga desde la pestaña **Actions**). Para publicarlo en Releases, sube una etiqueta:
+
+```bash
+git tag v1.0
+git push origin v1.0
+```
 
 ## Limitaciones
 
