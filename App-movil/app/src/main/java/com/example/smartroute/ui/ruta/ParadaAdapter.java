@@ -191,7 +191,7 @@ public class ParadaAdapter extends ListAdapter<ParadaAdapter.Item, ParadaAdapter
                 b.badgeIcon.setVisibility(View.GONE);
                 b.badgeNum.setVisibility(View.VISIBLE);
                 b.badgeNum.setText(String.valueOf(it.indice + 1));
-                b.badgeNum.setTextColor(color);
+                b.badgeNum.setTextColor(color(R.color.text)); // la paleta no llega a 4.5:1
             }
             b.badge.setBackgroundTintList(ColorStateList.valueOf(bg));
             b.conector.setVisibility(it.ultima ? View.INVISIBLE : View.VISIBLE);

@@ -65,7 +65,8 @@ public class AccionParadaBottomSheet extends BottomSheetDialogFragment {
         String codigoPuerta = p.getCodigoPuerta();
         mostrar(b.txtCodigo, TextUtils.isEmpty(codigoPuerta) ? "" : getString(R.string.door_code, codigoPuerta));
         mostrar(b.txtNota, p.getNota());
-        b.fecha.setText(Formatos.fechaCorta(new Date()));
+        b.fecha.setText(p.isCompletada() ? Formatos.fechaCorta(new Date(p.getFechaEstadoMillis()))
+                : getString(R.string.arrival_estimate, p.getHoraEstimada()));
         b.txtPaquete.setText(p.getCodigo());
         b.txtPaquete.setOnLongClickListener(v -> {
             Contacto.copiarTexto(requireContext(), p.getCodigo(), p.getCodigo());

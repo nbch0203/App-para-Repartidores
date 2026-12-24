@@ -53,11 +53,11 @@
 
             <TextView
                 android:id="@+id/nav_distancia"
-                style="@style/Text.SmartRoute.Medium"
+                style="@style/Text.SmartRoute.SemiBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/nav_card_muted"
-                android:textSize="12sp"
+                android:textColor="@color/nav_card_text"
+                android:textSize="20sp"
                 tools:text="0.36 km" />
 
             <TextView
@@ -68,7 +68,7 @@
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:textColor="@color/nav_card_text"
-                android:textSize="17sp"
+                android:textSize="16sp"
                 tools:text="Gira a la derecha en C. de Meave" />
 
             <TextView

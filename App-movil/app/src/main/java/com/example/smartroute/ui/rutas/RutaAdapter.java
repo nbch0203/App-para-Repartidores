@@ -14,6 +14,8 @@ import com.example.smartroute.models.FichaRuta;
 import com.example.smartroute.util.Formatos;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 
 /** Lista de rutas guardadas del repartidor. */
@@ -37,6 +39,8 @@ public class RutaAdapter extends RecyclerView.Adapter<RutaAdapter.VH> {
         this.activaId = activaId;
         rutas.clear();
         if (nuevas != null) rutas.addAll(nuevas);
+        // La activa arriba y después las más recientes
+        rutas.sort(Comparator.comparing((FichaRuta f) -> f.getId() != activaId).thenComparing(FichaRuta::getId, Comparator.reverseOrder()));
         notifyDataSetChanged();
     }
 
@@ -70,9 +74,11 @@ public class RutaAdapter extends RecyclerView.Adapter<RutaAdapter.VH> {
             String ciudad = f.getCiudad();
             int n = f.getNumParadas();
             Resources res = b.getRoot().getResources();
-            b.meta.setText(ciudad == null || ciudad.isEmpty()
+            // Con fecha: varias rutas pueden llamarse igual
+            String fecha = f.getFechaCreacionMillis() == 0 ? "" : Formatos.fechaCorta(new Date(f.getFechaCreacionMillis())) + " · ";
+            b.meta.setText(fecha + (ciudad == null || ciudad.isEmpty()
                     ? res.getQuantityString(R.plurals.route_meta_short, n, n, km)
-                    : res.getQuantityString(R.plurals.route_meta_short_city, n, n, km, ciudad));
+                    : res.getQuantityString(R.plurals.route_meta_short_city, n, n, km, ciudad)));
             boolean activa = f.getId() != null && f.getId() == activaId;
             b.chipActiva.setVisibility(activa ? View.VISIBLE : View.GONE);
             b.getRoot().setOnClickListener(v -> listener.onAbrir(f));

@@ -118,7 +118,7 @@ public final class MarcadorUtils {
             c.drawCircle(cx, cy + 5 * d, 1.3f * d, fill(p));
         } else {
             Paint t = new Paint(Paint.ANTI_ALIAS_FLAG);
-            t.setColor(color);
+            t.setColor(0xFF1C1B1F); // oscuro sobre el pin blanco: la paleta no llega a 4.5:1
             t.setTextAlign(Paint.Align.CENTER);
             t.setTextSize(11 * d);
             Typeface tf = ResourcesCompat.getFont(ctx, R.font.inter_bold);

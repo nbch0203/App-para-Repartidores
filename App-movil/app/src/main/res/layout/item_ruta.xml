@@ -83,8 +83,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
-                android:maxLines="1"
-                tools:text="8 paradas · 31.3 km · Madrid" />
+                android:maxLines="2"
+                tools:text="24/12, 09:41 · 8 paradas · 31,3 km · Madrid" />
         </LinearLayout>
 
         <ImageView

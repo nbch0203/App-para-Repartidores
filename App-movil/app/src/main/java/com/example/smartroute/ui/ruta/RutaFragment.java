@@ -384,7 +384,7 @@ public class RutaFragment extends Fragment implements ParadaAdapter.Listener {
         fab.topMargin = altoCoordinator - peek - MarcadorUtils.dp(requireContext(), 48 + 12);
         b.btnRecentrar.setLayoutParams(fab);
         // Si no cabe entero entre la tarjeta de navegación y el panel, se oculta en vez de quedar tapado
-        int minimo = MarcadorUtils.dp(requireContext(), navegando ? 96 : 12);
+        int minimo = navegando ? b.navCard.getBottom() : MarcadorUtils.dp(requireContext(), 12);
         b.btnRecentrar.setVisibility(fab.topMargin >= minimo ? View.VISIBLE : View.INVISIBLE);
     }
 
@@ -779,16 +779,24 @@ public class RutaFragment extends Fragment implements ParadaAdapter.Listener {
     private int alturaVisible(int estado) {
         int alto = b == null ? 0 : b.coordinator.getHeight();
         if (estado == BottomSheetBehavior.STATE_EXPANDED) {
-            return alto - getResources().getDimensionPixelSize(R.dimen.sheet_expanded_offset);
+            return alto - margenExpandido();
         }
         if (estado == BottomSheetBehavior.STATE_HALF_EXPANDED) return Math.round(alto * ratioMedio());
         return peekPx();
     }
 
+    /** Hueco que deja arriba el panel expandido: el justo para no tapar la maniobra. */
+    private int margenExpandido() {
+        int minimo = getResources().getDimensionPixelSize(R.dimen.sheet_expanded_offset);
+        return b.navCard.getVisibility() != View.VISIBLE ? minimo
+                : Math.max(minimo, b.navCard.getBottom() + MarcadorUtils.dp(requireContext(), 8));
+    }
+
     /** Fija las tres posiciones y recalcula lo que depende de la altura visible. */
     private void configurarAlturas() {
         if (b == null || b.coordinator.getHeight() == 0) return;
-        sheet.setExpandedOffset(getResources().getDimensionPixelSize(R.dimen.sheet_expanded_offset));
+        sheet.setExpandedOffset(margenExpandido());
+        b.sheet.setPadding(0, 0, 0, margenExpandido()); // lo que el panel baja quedaría fuera de la pantalla
         if (sheet.getPeekHeight() != peekPx()) sheet.setPeekHeight(peekPx(), true);
         sheet.setHalfExpandedRatio(ratioMedio());
         aplicarEstado(vm.getEstadoSheet().getValue()); // no el del panel: puede estar en movimiento
@@ -828,6 +836,7 @@ public class RutaFragment extends Fragment implements ParadaAdapter.Listener {
         };
         b.coordinator.addOnLayoutChangeListener(alCambiarAlto);
         b.bottomBar.addOnLayoutChangeListener(alCambiarAlto);
+        b.navCard.addOnLayoutChangeListener(alCambiarAlto);
         sheet.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
@@ -874,7 +883,7 @@ public class RutaFragment extends Fragment implements ParadaAdapter.Listener {
         if (b == null) return;
         int alto = b.coordinator.getHeight();
         if (alto == 0) return;
-        int reserva = getResources().getDimensionPixelSize(R.dimen.sheet_expanded_offset);
+        int reserva = margenExpandido();
         int fuera = Math.max(0, alto - alturaVisible - reserva) + b.bottomBar.getHeight();
         b.listaParadas.setPadding(0, 0, 0, fuera + MarcadorUtils.dp(requireContext(), 8));
     }
@@ -977,6 +986,7 @@ public class RutaFragment extends Fragment implements ParadaAdapter.Listener {
         menu.getMenuInflater().inflate(R.menu.ruta_more, menu.getMenu());
         boolean pruebas = (requireContext().getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         menu.getMenu().findItem(R.id.menu_simulate).setVisible(pruebas);
+        menu.getMenu().findItem(R.id.menu_clear_search).setVisible(b.searchInput.length() > 0);
         menu.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.menu_routes) {

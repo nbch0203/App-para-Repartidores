@@ -50,7 +50,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textSize="14sp"
                 tools:text="Notificaciones" />
 
@@ -72,7 +72,7 @@
             android:layout_height="wrap_content"
             android:saveEnabled="false"
             android:visibility="gone"
-            app:thumbTint="@color/white"
+            app:thumbTint="@color/switch_thumb"
             app:trackTint="@color/switch_track" />
 
         <ImageView
