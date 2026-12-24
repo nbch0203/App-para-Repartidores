@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartRoute · Diseño</title>
 <style>
+@font-face{font-family:Inter;font-weight:400;src:url(../App-movil/app/src/main/res/font/inter_regular.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(../App-movil/app/src/main/res/font/inter_semibold.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(../App-movil/app/src/main/res/font/inter_bold.ttf)}
+/* Mismos valores que values/colors.xml y values-night/colors.xml */
 :root{--fondo:#c9d8f0;--bg:#e8eef9;--mapa:#e8eff9;--manzana:#d3dff0;--calle:#fff;--parque:#dce9d0;--card:#fff;--alt:#f8f9fa;
 --text:#1c1b1f;--muted:#5f6368;--border:#e8eaed;--input:#f1f3f4;--primary:#1967d2;--on:#fff;--tint:#1967d218;
 --ok:#2e7d32;--okbg:#e8f5e9;--mal:#c62828;--malbg:#ffebee}
@@ -13,13 +17,13 @@
 --ok:#81c784;--okbg:#1a2a1a;--mal:#ef9a9a;--malbg:#2a1a1a}
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;display:grid;place-items:center;background:var(--fondo);color:var(--text);font:14px/1.35 Inter,system-ui,sans-serif}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button{padding:0;font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 #movil{position:relative;width:min(390px,100vw);height:min(844px,100vh);overflow:hidden;border-radius:36px;background:var(--bg);box-shadow:0 30px 80px #0005}
 @media(max-width:420px){#movil{border-radius:0}}
 #pantalla{position:absolute;inset:0 0 68px;overflow:auto}
 nav{position:absolute;inset:auto 0 0;height:68px;display:flex;justify-content:space-evenly;align-items:center;background:var(--card);border-top:1px solid var(--border)}
-nav button{padding:8px 34px;border-radius:16px;color:var(--muted)}
+nav[hidden]{display:none}nav button{padding:8px 34px;border-radius:16px;color:var(--muted)}
 nav [aria-current]{background:var(--tint);color:var(--primary);font-weight:700}
 svg{display:block;width:100%}
 h1{font-size:22px}h2{font-size:18px}small,.gris{color:var(--muted);font-size:12px}
@@ -28,7 +32,8 @@ h1{font-size:22px}h2{font-size:18px}small,.gris{color:var(--muted);font-size:12p
 .asa{align-self:center;padding:10px 40px}.asa:before{content:"";display:block;width:36px;height:4px;border-radius:9px;background:var(--border)}
 .cab{padding:0 20px 10px;border-bottom:1px solid var(--border)}
 .buscar{margin:0 16px 10px;padding:10px 16px;border-radius:50px;background:var(--input);color:var(--muted)}
-.cab p{margin-top:8px}.aviso{display:block;margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--tint);color:var(--primary)}
+.aviso{display:block;width:100%;margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--tint);color:var(--primary);font-weight:600}
+.guia{position:absolute;z-index:1;inset:12px 12px auto;padding:14px 16px;border-radius:18px;background:#141b2d;color:#fff}.guia small{color:#ffffffb3}
 .lista{flex:1;overflow:auto}
 .parada{display:flex;gap:14px;width:100%;padding:11px 20px;border-bottom:1px solid var(--border)}
 .num{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:12px;font-weight:700}
@@ -40,6 +45,11 @@ h1{font-size:22px}h2{font-size:18px}small,.gris{color:var(--muted);font-size:12p
 .caja{padding:16px;border-radius:18px}.caja:not(.pri,.ok,.mal){background:var(--card)}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.tres b{display:block;font-size:20px}
 .opcion{display:flex;justify-content:space-between;gap:10px;width:100%;padding:14px 0;border-bottom:1px solid var(--border)}.opcion:last-child{border:0}
+.buscar{display:flex;gap:16px;align-items:center}.vacio{padding:40px 24px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:8px 14px;border-radius:50px;background:var(--malbg);color:var(--mal);font-size:12px}
+.marco{height:170px;border:2px solid var(--muted);border-radius:18px;display:grid;place-items:center;background:#000;color:#fff}
+input{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:inherit;font:inherit}
+#toast{position:absolute;z-index:3;inset:auto 16px 146px;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:#141b2d;color:#fff}#toast:empty{display:none}#toast button{color:#8ab8ff;font-weight:700}
 .velo{position:absolute;inset:0;z-index:2;display:flex;align-items:end;background:#0006}
 .velo>div{width:100%;max-height:90%;overflow:auto;padding:20px;border-radius:24px 24px 0 0;background:var(--card);display:grid;gap:12px}
 .barra{height:8px;border-radius:9px;background:var(--input);overflow:hidden}.barra i{display:block;height:100%;background:var(--primary)}
@@ -47,89 +57,174 @@ h1{font-size:22px}h2{font-size:18px}small,.gris{color:var(--muted);font-size:12p
 </style>
 </head>
 <body>
-<main id="movil"><div id="pantalla"></div><nav></nav><div id="capa"></div></main>
+<main id="movil"><div id="pantalla"></div><nav></nav><div id="capa"></div><div id="toast" role="status"></div></main>
 <script>
 const COLORES = ['#1967D2','#43A047','#E53935','#FB8C00','#8E24AA','#00ACC1','#F4511E','#7CB342'];
-const MOTIVOS = ['Ausente / No contesta','Dirección incorrecta','Paquete dañado','Rechazo del cliente','Acceso denegado','Otro'];
-const PINES = [[60,60],[130,40],[215,62],[310,52],[340,130],[285,205],[180,225],[75,180]];
-const SEMANA = {Lun:42, Mar:55, Mié:48, Jue:61, Vie:70, Sáb:66};
-const paradas = [
-  ['Calle Mayor 12, 3ºA','Centro, 28013','09:00'], ['Av. Libertad 45, Bajo B','Lavapiés, 28012','09:24'],
-  ['C/ Rosales 8, 2ºC','Arganzuela, 28005','09:41'], ['Plaza España 3, 1ºD','Malasaña, 28015','09:52'],
-  ['C/ Olivos 22, Local','Salamanca, 28006','10:21'], ['Av. Real 100, 4ºB','Retiro, 28009','10:32'],
-  ['C/ San Juan 5, 3ºA','Carabanchel, 28025','11:02'], ['Paseo Norte 77, 2ºC','Tetuán, 28029','11:30'],
-].map(([dir, zona, hora]) => ({dir, zona, hora, estado: 'pendiente', motivo: ''}));
-const s = {pantalla: 'ruta', enRuta: false, alta: false, capa: null, i: 0};
+const MOTIVOS = {'Ausente':'Ausente / No contesta', 'Dir. incorrecta':'Dirección incorrecta', 'Dañado':'Paquete dañado', 'Rechazado':'Rechazo del cliente', 'Sin acceso':'Acceso denegado', 'Otro':'Otro'};
+const HUECOS = [[250,130],[120,120],[225,270],[330,270],[40,270]];
+const SEMANA = {Jue:42, Vie:55, Sáb:48, Lun:61, Mar:70, Mié:66};
+const TARIFA = 0.85;
+const parada = (dir, zona, quien, pin) => ({dir, zona, quien, pin, estado: 'pendiente', motivo: ''});
+const ejemplo = () => [
+  parada('Calle Mayor 12, 3ºA','Centro, 28013','Carlos Ruiz',[60,60]), parada('Av. Libertad 45, Bajo B','Lavapiés, 28012','Ana López',[285,205]),
+  parada('C/ Rosales 8, 2ºC','Arganzuela, 28005','José Martín',[215,62]), parada('Plaza España 3, 1ºD','Malasaña, 28015','María García',[75,180]),
+  parada('C/ Olivos 22, Local','Salamanca, 28006','Luis Fernández',[340,130]), parada('Av. Real 100, 4ºB','Retiro, 28009','Sara Pérez',[130,40]),
+  parada('C/ San Juan 5, 3ºA','Carabanchel, 28025','Pedro Sánchez',[180,225]), parada('Paseo Norte 77, 2ºC','Tetuán, 28029','Elena Torres',[310,52]),
+];
+const usuarios = [['Miguel Ángel R.','Madrid'],['Lucía F.','Barcelona'],['Javier G.','Valencia']];
+const rutas = [{nombre: 'Ruta Madrid centro', paradas: ejemplo()}, {nombre: 'Lunes mañana', paradas: ejemplo().slice(0, 3)}];
+const s = {pantalla: 'sesion', usuario: 0, ruta: 0, enRuta: false, alta: false, capa: null, i: 0, llegado: null, tema: 'Automático', app: 'Google Maps', reopt: false};
 
 const $ = q => document.querySelector(q);
-const cuenta = e => paradas.filter(p => p.estado === e).length;
-const siguiente = () => paradas.findIndex(p => p.estado === 'pendiente');
-const boton = (accion, texto, clase = 'btn', v = '') => `<button class="${clase}" data-a="${accion}" data-v="${v}">${texto}</button>`;
+const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+const paradas = () => rutas[s.ruta].paradas;
+const cuenta = e => paradas().filter(p => p.estado === e).length;
+const siguiente = () => paradas().findIndex(p => p.estado === 'pendiente');
+const euros = n => (n * TARIFA).toFixed(2).replace('.', ',') + ' €';
+const hora = i => `${9 + Math.floor(i * 18 / 60)}:${String(i * 18 % 60).padStart(2, '0')}`;
+const iniciales = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
+const boton = (accion, texto, clase = 'btn', v = '') => `<button class="${clase}" data-a="${accion}" data-v="${esc(v)}">${texto}</button>`;
+const opcion = (accion, texto, valor = '›', v = '') => boton(accion, `<span>${texto}</span><small>${valor}</small>`, 'opcion', v);
 const color = (p, i) => p.estado === 'entregado' ? '#2E7D32' : p.estado === 'incidencia' ? '#C62828' : COLORES[i % 8];
 const signo = (p, i) => p.estado === 'entregado' ? '✓' : p.estado === 'incidencia' ? '!' : i + 1;
+const avatar = n => `<span class="num" style="width:44px;height:44px;background:#00796B">${esc(iniciales(n))}</span>`;
+
+// Vecino más cercano desde la última parada marcada; la app real usa tiempos por carretera (OSRM).
+function optimizar(desde) {
+  const hechas = paradas().filter(p => p.estado !== 'pendiente'), quedan = paradas().filter(p => p.estado === 'pendiente');
+  let aqui = desde || hechas.at(-1)?.pin || [195, 165];
+  while (quedan.length) {
+    const d = quedan.map(p => Math.hypot(p.pin[0] - aqui[0], p.pin[1] - aqui[1]));
+    const [p] = quedan.splice(d.indexOf(Math.min(...d)), 1);
+    hechas.push(p); aqui = p.pin;
+  }
+  rutas[s.ruta].paradas = hechas;
+}
+function marcar(motivo) {
+  const p = paradas()[s.i], antes = [...paradas()];
+  Object.assign(p, {estado: motivo ? 'incidencia' : 'entregado', motivo});
+  s.capa = s.llegado = null;
+  if (s.reopt) optimizar(p.pin);
+  toast(`Marcada: ${p.dir}`, () => { Object.assign(p, {estado: 'pendiente', motivo: ''}); rutas[s.ruta].paradas = antes; });
+}
+let reloj, deshacer;
+function toast(texto, volver) {
+  deshacer = volver;
+  $('#toast').innerHTML = `<span>${esc(texto)}</span>${volver ? boton('deshacerToast', 'Deshacer', '') : ''}`;
+  clearTimeout(reloj); reloj = setTimeout(() => $('#toast').innerHTML = '', 4000);
+}
 
 const mapa = () => `<svg viewBox="0 0 390 330" role="img" aria-label="Mapa de la ruta">
   <rect width="390" height="330" fill="var(--mapa)"/>
   ${[0,1,2,3].flatMap(f => [0,1,2,3,4].map(c => `<rect x="${c*80+6}" y="${f*82+6}" width="68" height="70" rx="6" fill="var(--${(f*5+c)%7 === 3 ? 'parque' : 'manzana'})"/>`)).join('')}
   <path d="M0 250 390 20" stroke="var(--calle)" stroke-width="12"/>
-  <polyline points="${PINES.join(' ')}" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>
-  ${paradas.map((p, i) => `<g data-a="parada" data-v="${i}" style="cursor:pointer"><circle cx="${PINES[i][0]}" cy="${PINES[i][1]}" r="14" fill="${color(p, i)}" stroke="#fff" stroke-width="3"/>
-  <text x="${PINES[i][0]}" y="${PINES[i][1] + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${signo(p, i)}</text></g>`).join('')}</svg>`;
+  <polyline points="${paradas().map(p => p.pin).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>
+  ${paradas().map((p, i) => `<g data-a="parada" data-v="${i}" style="cursor:pointer"><circle cx="${p.pin[0]}" cy="${p.pin[1]}" r="14" fill="${color(p, i)}" stroke="#fff" stroke-width="3"/>
+  <text x="${p.pin[0]}" y="${p.pin[1] + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${signo(p, i)}</text></g>`).join('')}</svg>`;
 
 const pantallas = {
-  ruta: () => `${mapa()}<section class="hoja ${s.alta ? 'alta' : ''}">
+  sesion: () => `<div class="pag"><h1>¿Quién reparte hoy?</h1><small>Elige tu perfil para ver tus rutas</small>
+    ${usuarios.map(([n, c], i) => boton('entrar', `${avatar(n)}<span class="crece"><b>${esc(n)}</b><br><small>${esc(c)}</small></span>›`, 'caja fila', i)).join('')}
+    ${boton('capa', '+ Crear perfil', 'btn pri', 'perfilNuevo')}</div>`,
+  ruta: () => { const n = siguiente(), sig = paradas()[n], total = paradas().length;
+    return `${mapa()}${s.enRuta ? boton(sig ? 'seguir' : 'ruta', s.llegado ? `<small>Toca para marcar la entrega</small><br><b>Has llegado a ${esc(s.llegado.dir)}</b>`
+      : sig ? `<small>Siguiente parada</small><br><b>${esc(sig.dir)}</b>` : '<small>Toca para terminar la ruta</small><br><b>No quedan paradas pendientes</b>', 'guia') : ''}
+    <section class="hoja ${s.alta ? 'alta' : ''}">
     <button class="asa" data-a="hoja" aria-label="Ampliar o reducir la lista"></button>
-    <div class="buscar">Añadir o buscar paradas</div>
-    <div class="cab"><small>${paradas.length} paradas · ${cuenta('pendiente')} pendientes</small><h2>Madrid</h2>
-      ${s.enRuta ? '<b class="aviso">Ruta en curso · toca una parada</b>' : '<p>Compartir ruta en tiempo real</p><p>Cargar vehículo</p>'}</div>
-    <div class="lista">${paradas.map((p, i) => `<button class="parada" data-a="parada" data-v="${i}">
+    <div class="buscar">${boton('capa', 'Buscar o añadir', 'crece', 'paradaNueva')}<button data-a="capa" data-v="escaner" aria-label="Escanear paquete">▣</button><button data-a="capa" data-v="menu" aria-label="Más opciones">⋮</button></div>
+    <div class="cab"><small>${total} paradas · ${cuenta('pendiente')} pendientes</small><button data-a="ir" data-v="rutas" style="display:block"><h2>${esc(rutas[s.ruta].nombre)} ›</h2></button>
+      ${s.enRuta ? '<span class="aviso">Ruta en curso · toca una parada</span>' : ''}</div>
+    <div class="lista">${paradas().map((p, i) => `<button class="parada" data-a="parada" data-v="${i}">
       <span class="num" style="background:${color(p, i)}">${signo(p, i)}</span>
-      <span class="crece"><b>${p.dir}</b><br><small>${p.zona}${p.motivo ? ' · ' + p.motivo : ''}</small></span><small>${p.hora}</small></button>`).join('')}</div>
-    <div class="pie">${s.enRuta
-      ? boton('ruta', 'Parar ruta', 'btn mal') + (siguiente() < 0 ? boton('ir', 'Ver resumen', 'btn pri', 'resumen') : boton('siguiente', 'Siguiente parada', 'btn pri'))
-      : boton('ruta', 'Iniciar ruta', 'btn pri')}</div></section>`,
-  perfil: () => `<div class="pag"><h1>Perfil</h1>
-    <div class="caja fila"><span class="num" style="width:52px;height:52px;background:var(--primary);color:var(--on)">MA</span><div><h2>Miguel Ángel R.</h2><small>Repartidor · Madrid</small></div></div>
-    <div class="caja tres"><div><b>52</b><small>Entregas</small></div><div><b>3</b><small>Incidencias</small></div><div><b>148 km</b><small>Recorridos</small></div></div>
+      <span class="crece"><b>${esc(p.dir)}</b><br><small>${esc(p.zona)}${p.motivo ? ' · ' + p.motivo : ''}</small></span><small>${hora(i)}</small></button>`).join('')
+      || `<div class="vacio"><h2>Tu ruta está vacía</h2><small>Escribe una dirección o escanea la etiqueta del paquete.</small></div>`}</div>
+    <div class="pie">${!total ? boton('capa', 'Añadir parada', 'btn pri', 'paradaNueva') : !s.enRuta ? boton('ruta', 'Iniciar ruta', 'btn pri')
+      : !sig ? boton('ruta', 'Terminar ruta', 'btn mal') : boton('ruta', 'Parar ruta', 'btn mal') + boton('seguir', s.llegado ? 'Marcar entrega' : 'Siguiente parada', 'btn pri')}</div></section>`; },
+  rutas: () => `<div class="pag"><div class="fila"><button class="btn volver" data-a="ir" data-v="ruta" aria-label="Volver">←</button><h1>Mis rutas</h1></div>
+    ${rutas.map((r, i) => boton('abrir', `<span class="crece"><b>${esc(r.nombre)}</b><br><small>${r.paradas.filter(p => p.estado !== 'pendiente').length} de ${r.paradas.length} paradas</small></span>${i === s.ruta ? '<small class="aviso" style="width:auto;margin:0">Activa</small>' : '›'}`, 'caja fila', i)).join('')}
+    ${boton('capa', '+ Nueva ruta', 'btn pri', 'rutaNueva')}</div>`,
+  perfil: () => { const [n, c] = usuarios[s.usuario]; return `<div class="pag"><h1>Perfil</h1>
+    <div class="caja fila">${avatar(n)}<div><h2>${esc(n)}</h2><small>Repartidor · ${esc(c)}</small></div></div>
+    <div class="caja tres"><div><b>${cuenta('entregado')}</b><small>Entregas</small></div><div><b>${cuenta('incidencia')}</b><small>Incidencias</small></div><div><b>1,2 km</b><small>Recorridos</small></div></div>
     ${boton('ir', 'Resumen del reparto', 'btn pri', 'resumen')}
-    <div class="caja">${boton('tema', `<span>Modo oscuro</span><small>${$('#movil').classList.contains('oscuro') ? 'Activado' : 'Desactivado'}</small>`, 'opcion')}
-    <div class="opcion"><span>Notificaciones</span><small>Activadas</small></div>
-    <div class="opcion"><span>Soporte</span><small>Centro de ayuda</small></div></div></div>`,
-  resumen: () => { const n = cuenta('entregado'), tasa = Math.round(n / paradas.length * 100), dias = {...SEMANA, Hoy: n};
+    <div class="caja"><div class="opcion"><span>Ganancias de hoy</span><small>${euros(cuenta('entregado'))}</small></div>
+    ${opcion('tema', 'Tema', s.tema)}${opcion('app', 'Navegar con', s.app)}
+    ${opcion('reopt', 'Reoptimizar en cada parada', s.reopt ? 'Sí' : 'No')}
+    ${opcion('salir', 'Cerrar sesión')}</div></div>`; },
+  resumen: () => { const n = cuenta('entregado'), t = paradas().length, tasa = t ? Math.round(n / t * 100) : 0;
     return `<div class="pag"><div class="fila"><button class="btn volver" data-a="ir" data-v="perfil" aria-label="Volver">←</button><h1>Resumen del reparto</h1></div>
-    <div class="caja"><small>Tasa de éxito</small><h1>${tasa}%</h1><small>${n} de ${paradas.length} entregados</small><div class="barra"><i style="width:${tasa}%"></i></div></div>
+    <div class="caja pri"><small style="color:inherit">Tasa de éxito</small><h1>${tasa}%</h1>${n} de ${t} entregados</div>
     <div class="tres"><div class="caja ok"><b>${n}</b>Entregados</div><div class="caja mal"><b>${cuenta('incidencia')}</b>Incidencias</div><div class="caja"><b>${cuenta('pendiente')}</b>Pendientes</div></div>
-    <div class="caja"><b>Entregas esta semana</b><div class="semana">${Object.entries(dias).map(([d, v]) => `<div class="crece"><small>${v}</small><i style="height:${v}px"></i><small>${d}</small></div>`).join('')}</div></div>
-    ${paradas.filter(p => p.motivo).map(p => `<div class="caja mal"><b>${p.dir}</b><br>${p.motivo}</div>`).join('')}</div>`; },
+    ${paradas().filter(p => p.motivo).map(p => `<div class="caja mal"><b>${esc(p.dir)}</b><br>${p.motivo}</div>`).join('')}
+    <div class="caja"><b>Entregas de los últimos 7 días</b><div class="semana">${Object.entries({...SEMANA, Hoy: n}).map(([d, v]) => `<div class="crece"><small>${v}</small><i style="height:${v}px"></i><small>${d}</small></div>`).join('')}</div></div>
+    <div class="caja"><b>${euros(n)}</b><br><small>${n} ${n === 1 ? 'entrega' : 'entregas'} × ${euros(1)}</small></div>
+    ${boton('informe', 'Descargar informe', 'btn pri')}</div>`; },
 };
 
+const formulario = (titulo, campo, accion) => `<h2>${titulo}</h2><input id="campo" aria-label="${campo}" placeholder="${campo}" maxlength="60">${boton(accion, 'Guardar', 'btn pri')}`;
 const capas = {
-  accion: p => `<h2>${p.dir}</h2><small>${p.zona} · ${p.hora}</small><div class="fila">${boton('capa', 'No entregado', 'btn mal', 'incidencia')}${boton('marcar', 'Entregado', 'btn ok')}</div>`,
-  incidencia: p => `<h2>Tipo de incidencia</h2><small>${p.dir}</small><div>${MOTIVOS.map(m => boton('marcar', m, 'opcion', m)).join('')}</div>`,
-  editar: p => `<h2>Edita la parada</h2><b>${p.dir}</b><small>${p.zona}</small><div>
-    ${[['Paquetes','1'],['Orden','Automático'],['Tipo','Entrega'],['Hora de llegada',p.hora],['Tiempo en parada','5 minutos']].map(([a, b]) => `<div class="opcion"><span>${a}</span><small>${b}</small></div>`).join('')}</div>
-    ${p.estado === 'pendiente' ? boton('marcar', 'Completada', 'btn ok') : boton('deshacer', 'Volver a pendiente')}`,
+  accion: p => `<h2>${esc(p.dir)}</h2><small>${esc(p.zona)} · ${esc(p.quien)}</small>
+    <div class="fila">${boton('capa', 'No entregado', 'btn mal', 'incidencia')}${boton('marcar', 'Entregado', 'btn ok')}</div>
+    <small>O marca la incidencia directamente</small><div class="chips">${Object.entries(MOTIVOS).map(([corto, m]) => boton('marcar', corto, '', m)).join('')}</div>
+    <div class="fila">${boton('navegar', s.app)}${boton('externo', 'Llamar', 'btn', 'el teléfono')}${boton('externo', 'WhatsApp', 'btn', 'WhatsApp')}</div>
+    ${boton('irAhora', 'Ir ahora a esta parada')}${boton('capa', 'Ver / editar parada', 'btn', 'editar')}`,
+  incidencia: p => `<h2>Tipo de incidencia</h2><small>${esc(p.dir)}</small><div>${Object.values(MOTIVOS).map(m => opcion('marcar', m, '›', m)).join('')}</div>`,
+  editar: p => `<h2>Edita la parada</h2><b>${esc(p.dir)}</b><small>${esc(p.zona)} · ${esc(p.quien)}</small><div>
+    ${[['Código de puerta','1684'],['Paquetes','1'],['Orden','Automático'],['Tipo','Entrega'],['Hora de llegada','Cualquier hora'],['Tiempo en parada','5 minutos']].map(([a, b]) => `<div class="opcion"><span>${a}</span><small>${b}</small></div>`).join('')}</div>
+    ${p.estado === 'pendiente' ? boton('marcar', 'Marcar entregada', 'btn ok') : boton('pendiente', 'Volver a pendiente')}${boton('eliminar', 'Eliminar parada', 'btn mal')}`,
+  navegar: p => `<h2>Se abre ${s.app}</h2><small>Te guía hasta ${esc(p.dir)}, con su tráfico y sus avisos. Vuelves a la app desde la notificación «Ruta en curso».</small>${boton('llegar', 'Simular la llegada', 'btn pri')}`,
+  menu: () => `<div>${opcion('ir', 'Mis rutas', '›', 'rutas')}${opcion('optimizar', 'Optimizar por carretera')}${opcion('capa', 'Escanear etiqueta', '›', 'escaner')}${opcion('capa', 'Añadir parada', '›', 'paradaNueva')}</div>`,
+  escaner: () => `<h2>Escanear etiqueta</h2><div class="marco">PKG-009 · C/ Toledo 20, 4ºB</div><small>Datos leídos de la etiqueta</small>${boton('escaneada', 'Añadir parada', 'btn pri')}`,
+  paradaNueva: () => formulario('Añadir parada', 'Dirección (calle, número, ciudad)', 'anadir'),
+  rutaNueva: () => formulario('Crear ruta', 'Nombre de la ruta', 'crearRuta'),
+  perfilNuevo: () => formulario('Nuevo repartidor', 'Nombre', 'crearPerfil'),
 };
 
+const campo = () => $('#campo').value.trim();
+const anadir = (dir, zona, quien) => { paradas().push(parada(dir, zona, quien, HUECOS[paradas().length % HUECOS.length])); s.capa = null; toast('Parada añadida'); };
 const acciones = {
   ir: v => { s.pantalla = v; s.capa = null; },
+  entrar: v => { s.usuario = +v; s.pantalla = 'ruta'; },
+  salir: () => { s.pantalla = 'sesion'; s.enRuta = false; s.llegado = null; },
+  abrir: v => { Object.assign(s, {ruta: +v, pantalla: 'ruta', enRuta: false, llegado: null}); toast(`Ruta abierta: ${rutas[v].nombre}`); },
   hoja: () => s.alta = !s.alta,
-  ruta: () => s.enRuta = !s.enRuta,
-  parada: v => { s.i = +v; s.capa = s.enRuta && paradas[s.i].estado === 'pendiente' ? 'accion' : 'editar'; },
-  siguiente: () => { s.i = siguiente(); s.capa = 'accion'; },
+  ruta: () => { s.enRuta = !s.enRuta; s.llegado = null; },
+  parada: v => { s.i = +v; s.capa = s.enRuta && paradas()[s.i].estado === 'pendiente' ? 'accion' : 'editar'; },
+  seguir: () => { s.i = s.llegado ? paradas().indexOf(s.llegado) : siguiente(); s.capa = s.llegado ? 'accion' : 'navegar'; },
+  navegar: () => s.capa = 'navegar',
+  llegar: () => { s.llegado = paradas()[s.i]; s.capa = null; },
+  irAhora: () => { const [p] = paradas().splice(s.i, 1); paradas().splice(siguiente() < 0 ? paradas().length : siguiente(), 0, p); s.capa = s.llegado = null; toast(`Siguiente parada: ${p.dir}`); },
   capa: v => s.capa = v || null,
-  marcar: v => { Object.assign(paradas[s.i], {estado: v ? 'incidencia' : 'entregado', motivo: v}); s.capa = null; },
-  deshacer: () => { Object.assign(paradas[s.i], {estado: 'pendiente', motivo: ''}); s.capa = null; },
-  tema: () => { document.body.classList.toggle('oscuro'); $('#movil').classList.toggle('oscuro'); },
+  marcar,
+  pendiente: () => { Object.assign(paradas()[s.i], {estado: 'pendiente', motivo: ''}); s.capa = null; },
+  eliminar: () => { const [p] = paradas().splice(s.i, 1), i = s.i; if (s.llegado === p) s.llegado = null; s.capa = null; toast('Parada eliminada', () => paradas().splice(i, 0, p)); },
+  optimizar: () => { optimizar(); s.capa = null; toast('Paradas ordenadas por carretera'); },
+  escaneada: () => anadir('C/ Toledo 20, 4ºB', 'La Latina, 28005', 'PKG-009'),
+  anadir: () => campo() ? anadir(campo(), 'Madrid', 'Sin destinatario') : toast('Escribe una dirección'),
+  crearRuta: () => { rutas.push({nombre: campo() || `Ruta ${rutas.length + 1}`, paradas: []}); acciones.abrir(rutas.length - 1); s.capa = null; },
+  crearPerfil: () => { if (!campo()) return toast('Escribe al menos el nombre'); usuarios.push([campo(), 'Madrid']); s.capa = null; toast('Perfil creado'); },
+  externo: v => toast(`En la app se abre ${v}`),
+  deshacerToast: () => { deshacer?.(); $('#toast').innerHTML = ''; },
+  tema: () => { const t = ['Automático', 'Claro', 'Oscuro']; s.tema = t[(t.indexOf(s.tema) + 1) % 3]; },
+  app: () => s.app = s.app === 'Waze' ? 'Google Maps' : 'Waze',
+  reopt: () => s.reopt = !s.reopt,
+  informe: () => { const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([['INFORME DE REPARTO', rutas[s.ruta].nombre, '', ...paradas().map(p => `${p.estado.toUpperCase()} · ${p.dir}${p.motivo ? ' · ' + p.motivo : ''}`)].join('\n')], {type: 'text/plain;charset=utf-8'}));
+    a.download = 'informe.txt'; a.click(); URL.revokeObjectURL(a.href); toast('Informe guardado'); },
 };
 
+const noche = matchMedia('(prefers-color-scheme: dark)');
 function pintar() {
+  document.body.classList.toggle('oscuro', s.tema === 'Oscuro' || (s.tema === 'Automático' && noche.matches));
   const lista = $('.lista')?.scrollTop;
   $('#pantalla').innerHTML = pantallas[s.pantalla]();
   if (lista && $('.lista')) $('.lista').scrollTop = lista;
+  const enRuta = ['ruta', 'rutas'].includes(s.pantalla);
+  $('nav').hidden = s.pantalla === 'sesion';
   $('nav').innerHTML = [['ruta', 'Ruta'], ['perfil', 'Perfil']].map(([v, t]) =>
-    `<button data-a="ir" data-v="${v}" ${(s.pantalla === 'ruta') === (v === 'ruta') ? 'aria-current="page"' : ''}>${t}</button>`).join('');
-  $('#capa').innerHTML = s.capa ? `<div class="velo" data-a="capa"><div role="dialog" aria-modal="true">${capas[s.capa](paradas[s.i])}${boton('capa', 'Cerrar')}</div></div>` : '';
+    `<button data-a="ir" data-v="${v}" ${enRuta === (v === 'ruta') ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  $('#capa').innerHTML = s.capa ? `<div class="velo" data-a="capa"><div role="dialog" aria-modal="true">${capas[s.capa](paradas()[s.i])}${boton('capa', 'Cerrar')}</div></div>` : '';
+  $('#campo')?.focus();
 }
 $('#movil').addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -137,7 +232,11 @@ $('#movil').addEventListener('click', e => {
   acciones[b.dataset.a](b.dataset.v || '');
   pintar();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && s.capa) { s.capa = null; pintar(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && s.capa) { s.capa = null; pintar(); }
+  if (e.key === 'Enter' && e.target.id === 'campo') e.target.nextElementSibling.click();
+});
+noche.addEventListener('change', pintar);
 pintar();
 </script>
 </body>

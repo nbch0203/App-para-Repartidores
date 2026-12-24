@@ -57,6 +57,8 @@ flowchart TD
     UTIL --> NAV
 ```
 
+El diseño de las pantallas se puede probar abriendo [diseno/index.html](diseno/index.html) en el navegador.
+
 Las clases de datos comunes (`Ruta`, `Parada`, `Incidencia`…) están en `models`. Las decisiones técnicas se explican en [PLAN.md](PLAN.md).
 
 ## Instalación
