@@ -43,24 +43,12 @@ public class Usuario implements Serializable {
         return apellido_1;
     }
 
-    public void setApellido_1(String apellido_1) {
-        this.apellido_1 = apellido_1;
-    }
-
     public String getApellido_2() {
         return apellido_2;
     }
 
-    public void setApellido_2(String apellido_2) {
-        this.apellido_2 = apellido_2;
-    }
-
     public String getEmail() {
         return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getTelefono() {

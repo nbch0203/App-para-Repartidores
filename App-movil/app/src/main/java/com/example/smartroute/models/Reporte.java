@@ -93,16 +93,8 @@ public class Reporte implements Serializable {
         return total;
     }
 
-    public int getEntregados() {
-        return entregados;
-    }
-
     public int getIncidencias() {
         return incidencias;
-    }
-
-    public int getTasa() {
-        return tasa;
     }
 
     /** " (19/9, 09:41)", con día porque una ruta puede durar más de uno; vacío en paradas antiguas sin hora guardada. */

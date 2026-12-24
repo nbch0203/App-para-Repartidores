@@ -495,6 +495,7 @@ public class RutaRepository {
             trayectoLive.setValue(resultado);
             recalcular();
             rutaLive.setValue(ruta);
+            guardarEnSegundoPlano();   // si no, "Mis rutas" se queda con los km en línea recta
         });
     }
 
@@ -563,6 +564,10 @@ public class RutaRepository {
         historial.registrarHoy(ruta);
         rutaLive.setValue(ruta);
         solicitarTrayecto(null, false);
+        guardarEnSegundoPlano();
+    }
+
+    private void guardarEnSegundoPlano() {
         // Ficha y JSON se sacan aquí: el hilo de escritura no puede recorrer una lista que sigue cambiando
         final FichaRuta ficha = FichaRuta.de(ruta);
         final String json = rutas.aJson(ruta);
@@ -574,10 +579,5 @@ public class RutaRepository {
     private double[] ubicacionActual() {
         android.location.Location l = com.example.smartroute.service.UbicacionLiveData.get().getValue();
         return l == null ? null : new double[]{l.getLatitude(), l.getLongitude()};
-    }
-
-    /** Copia defensiva de la lista para adaptadores. */
-    public List<Parada> copiaParadas() {
-        return new ArrayList<>(ruta.getParadas());
     }
 }

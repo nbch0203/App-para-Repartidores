@@ -93,14 +93,6 @@ public class SmartRouteApp extends Application {
         }
     }
 
-    public AlmacenJson getAlmacen() {
-        return almacen;
-    }
-
-    public Sesion getSesion() {
-        return sesion;
-    }
-
     public RepositorioUsuarios getUsuarios() {
         return usuarios;
     }

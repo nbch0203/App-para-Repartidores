@@ -96,7 +96,8 @@ public class RutasFragment extends Fragment implements RutaAdapter.Listener {
             } else if (opcion == R.id.menu_ruta_borrar) {
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.delete)
-                        .setMessage(getString(R.string.delete_route_confirm, f.getNombre()))
+                        .setMessage(getString(f.isIniciada()
+                                ? R.string.delete_active_route_confirm : R.string.delete_route_confirm, f.getNombre()))
                         .setNegativeButton(R.string.cancel, null)
                         .setPositiveButton(R.string.delete, (d, w) -> {
                             vm.borrarRuta(id);

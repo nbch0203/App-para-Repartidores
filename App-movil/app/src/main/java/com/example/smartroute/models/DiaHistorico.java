@@ -27,10 +27,6 @@ public class DiaHistorico implements Serializable {
         return fecha;
     }
 
-    public void setFecha(String fecha) {
-        this.fecha = fecha;
-    }
-
     public int getEntregas() {
         return entregas;
     }

@@ -135,10 +135,6 @@ public class Parada implements Serializable {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
-
     public String getDestinatario() {
         return destinatario;
     }

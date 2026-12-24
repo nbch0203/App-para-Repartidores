@@ -147,22 +147,6 @@ public class Ruta implements Serializable {
         this.ciudad = ciudad;
     }
 
-    public String getPunto_inicio() {
-        return punto_inicio;
-    }
-
-    public void setPunto_inicio(String punto_inicio) {
-        this.punto_inicio = punto_inicio;
-    }
-
-    public String getPunto_final() {
-        return punto_final;
-    }
-
-    public void setPunto_final(String punto_final) {
-        this.punto_final = punto_final;
-    }
-
     public double getDistanciaTotalKm() {
         return distancia_total_km;
     }
@@ -173,10 +157,6 @@ public class Ruta implements Serializable {
 
     public Date getFechacreacion() {
         return new Date(fechaCreacionMillis);
-    }
-
-    public void setFechacreacion(Date fechacreacion) {
-        this.fechaCreacionMillis = fechacreacion == null ? 0 : fechacreacion.getTime();
     }
 
     public boolean isIniciada() {

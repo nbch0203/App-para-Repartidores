@@ -12,7 +12,6 @@ public class FichaRuta implements Serializable {
     private int entregadas;
     private double km;
     private long fechaCreacionMillis;
-    private long millisUltimaApertura;
     private boolean iniciada;
 
     public FichaRuta() {
@@ -27,7 +26,7 @@ public class FichaRuta implements Serializable {
         f.numParadas = r.getTotal();
         f.entregadas = r.getEntregadas();
         f.km = r.getDistanciaTotalKm();
-        f.fechaCreacionMillis = r.getFechacreacion() == null ? 0 : r.getFechacreacion().getTime();
+        f.fechaCreacionMillis = r.getFechacreacion().getTime();
         f.iniciada = r.isIniciada();
         return f;
     }
@@ -60,16 +59,8 @@ public class FichaRuta implements Serializable {
         return numParadas;
     }
 
-    public void setNumParadas(int numParadas) {
-        this.numParadas = numParadas;
-    }
-
     public int getEntregadas() {
         return entregadas;
-    }
-
-    public void setEntregadas(int entregadas) {
-        this.entregadas = entregadas;
     }
 
     public double getKm() {
@@ -82,18 +73,6 @@ public class FichaRuta implements Serializable {
 
     public long getFechaCreacionMillis() {
         return fechaCreacionMillis;
-    }
-
-    public void setFechaCreacionMillis(long fechaCreacionMillis) {
-        this.fechaCreacionMillis = fechaCreacionMillis;
-    }
-
-    public long getMillisUltimaApertura() {
-        return millisUltimaApertura;
-    }
-
-    public void setMillisUltimaApertura(long millisUltimaApertura) {
-        this.millisUltimaApertura = millisUltimaApertura;
     }
 
     public boolean isIniciada() {

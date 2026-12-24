@@ -2,7 +2,6 @@ package com.example.smartroute.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
@@ -62,13 +61,6 @@ public class Preferencias {
         aplicarTema();
     }
 
-    /** Modo realmente en uso: la elección del usuario o, en automático, el del sistema. */
-    public boolean isModoOscuro() {
-        Tema t = getTema();
-        if (t == Tema.AUTOMATICO) return sistemaEnModoOscuro();
-        return t == Tema.OSCURO;
-    }
-
     /** Aplica el tema guardado a toda la app. */
     public void aplicarTema() {
         Tema t = getTema();
@@ -76,11 +68,6 @@ public class Preferencias {
                 t == Tema.AUTOMATICO ? AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
                         : t == Tema.OSCURO ? AppCompatDelegate.MODE_NIGHT_YES
                         : AppCompatDelegate.MODE_NIGHT_NO);
-    }
-
-    private boolean sistemaEnModoOscuro() {
-        int flags = app.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return flags == Configuration.UI_MODE_NIGHT_YES;
     }
 
     // ---- Ganancias ----

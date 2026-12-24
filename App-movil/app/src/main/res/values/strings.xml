@@ -175,6 +175,7 @@
     <string name="nav_tap_to_finish">Toca para terminar la ruta</string>
     <string name="nav_stop_without_coords">Sin ubicación en el mapa · toca para marcarla</string>
     <string name="nav_next_stop_info">Siguiente: %1$s · %2$d min · llega %3$s</string>
+    <string name="arrival_estimate">Llegada %1$s</string>
     <string name="nav_arrived">Has llegado a %1$s</string>
     <string name="nav_tap_to_confirm">Toca para marcar la entrega</string>
     <string name="nav_rerouting">Te has desviado: recalculando…</string>
@@ -296,6 +297,7 @@
     <string name="route_duplicated">Ruta duplicada</string>
     <string name="route_copy_suffix">(copia)</string>
     <string name="delete_route_confirm">¿Borrar la ruta «%1$s» y sus paradas?</string>
+    <string name="delete_active_route_confirm">La ruta «%1$s» está en curso. Si la borras, se para y se pierden sus paradas.</string>
     <string name="rename_route">Renombrar</string>
     <string name="duplicate_route">Duplicar</string>
     <string name="open_route">Abrir</string>
