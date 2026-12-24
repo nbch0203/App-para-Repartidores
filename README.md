@@ -97,12 +97,7 @@ En Windows usa `.\gradlew.bat` en lugar de `./gradlew`.
 
 ### Publicar un APK
 
-GitHub Actions pasa los tests y genera el APK en cada push a `main` o `Desarrollo` (se descarga desde la pestaña **Actions**). Para publicarlo en Releases, sube una etiqueta:
-
-```bash
-git tag v1.0
-git push origin v1.0
-```
+GitHub Actions pasa los tests, genera el APK y lo publica en [Releases](https://github.com/nbch0203/App-para-Repartidores/releases) con cada push a `main` o `Desarrollo` que cambie la app. Si un test falla, no se publica nada. Los cambios solo de documentación no generan versión.
 
 ## Limitaciones
 

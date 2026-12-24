@@ -3,7 +3,7 @@ name: APK
 on:
   push:
     branches: [main, Desarrollo]
-    tags: ['v*']
+    paths: ['App-movil/**', '.github/workflows/apk.yml'] # un cambio solo de documentación no saca versión
 
 permissions:
   contents: write # para publicar el APK en Releases
@@ -12,6 +12,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ANDROID_USER_HOME: /home/runner/.android # si no, Android busca la firma en XDG_CONFIG_HOME
     defaults:
       run:
         working-directory: App-movil
@@ -32,8 +34,8 @@ jobs:
             echo "::warning::Falta el secreto DEBUG_KEYSTORE: este APK no podrá actualizar a otro ya instalado"
             exit 0
           fi
-          mkdir -p ~/.android
-          echo "$DEBUG_KEYSTORE" | base64 --decode > ~/.android/debug.keystore
+          mkdir -p "$ANDROID_USER_HOME"
+          echo "$DEBUG_KEYSTORE" | base64 --decode > "$ANDROID_USER_HOME/debug.keystore"
 
       - name: Tests y APK
         run: |
@@ -47,7 +49,6 @@ jobs:
           if-no-files-found: error
 
       - name: Publicar en Releases
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" SmartRoute.apk --generate-notes
+        run: gh release create "v1.0.$GITHUB_RUN_NUMBER" SmartRoute.apk --target "$GITHUB_SHA" --generate-notes
